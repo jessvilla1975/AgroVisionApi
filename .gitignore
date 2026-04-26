@@ -28,6 +28,7 @@ Thumbs.db
 # Training outputs
 runs/
 **/runs/
+backend/data/
 
 # Large dataset assets
 models/**/train/images/

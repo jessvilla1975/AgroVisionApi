@@ -1,7 +1,7 @@
 # AgroVisionApi
 
-API y flujo de entrenamiento/inferencia para deteccion de objetos en cultivos de cana de azucar.
-Actualmente el primer flujo entrenado es para la clase de piedras con YOLOv8.
+Flujo de entrenamiento/inferencia para deteccion de objetos en cultivos de cana de azucar.
+
 
 ## Requisitos
 
@@ -96,6 +96,50 @@ python -c "from ultralytics import YOLO; model=YOLO(r'C:/Users/User/Desktop/orto
 
 ```bash
 python -c "from ultralytics import YOLO; model=YOLO(r'C:/Users/User/Desktop/orto/AgrovisionApi/models/stones/runs/stones_v1/weights/best.pt'); model.predict(source=r'C:/ruta/a/imagenes', conf=0.25, save=True, project=r'C:/ruta/salidas', name='predict_stones')"
+```
+
+## Backend base para la app web
+
+Se incluye un backend con FastAPI en `backend/` para soportar:
+
+- Login inicial (usuario demo)
+- Datos para navbar/sidebar
+- Carga de imagen y deteccion de piedras con el modelo entrenado
+
+### Ejecutar backend
+
+```bash
+uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+### Credenciales demo
+
+- Usuario: `admin`
+- Password: `admin`
+
+### Endpoints principales
+
+- `GET /health`
+- `POST /auth/login`
+- `GET /auth/me` (Bearer token)
+- `GET /ui/navigation` (Bearer token)
+- `POST /pipeline/stones/predict` (Bearer token + archivo multipart)
+
+### Ejemplo rapido (PowerShell)
+
+1. Login:
+
+```bash
+$body = @{ username = "admin"; password = "admin" } | ConvertTo-Json
+$login = Invoke-RestMethod -Uri "http://localhost:8000/auth/login" -Method POST -ContentType "application/json" -Body $body
+$token = $login.access_token
+```
+
+2. Prediccion de una imagen:
+
+```bash
+$headers = @{ Authorization = "Bearer $token" }
+Invoke-RestMethod -Uri "http://localhost:8000/pipeline/stones/predict?conf=0.25" -Method POST -Headers $headers -Form @{ file = Get-Item "C:\ruta\imagen.jpg" }
 ```
 
 ## Buenas practicas de versionado
