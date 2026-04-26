@@ -1,151 +1,157 @@
 # AgroVisionApi
 
-Flujo de entrenamiento/inferencia para deteccion de objetos en cultivos de cana de azucar.
+Sistema de deteccion de piedras en cultivos de cana de azucar con API en FastAPI, frontend en React y modelo YOLO entrenado localmente.
 
+## Objetivo
 
-## Requisitos
+Esta aplicacion integra un flujo completo de:
 
-- Windows 10/11 (tambien funciona en Linux con cambios minimos de rutas)
-- Python 3.13
-- GPU NVIDIA con CUDA (recomendado para entrenamiento)
-- Git
+- autenticacion basica para pruebas internas,
+- carga de imagen desde interfaz web,
+- inferencia con modelo YOLO de piedras,
+- visualizacion y descarga de imagen anotada,
+- retorno estructurado de detecciones (clase, confianza y coordenadas).
 
-## Estructura del proyecto
+## Stack tecnico
+
+- Backend: FastAPI + Uvicorn
+- Frontend: React + Vite
+- Vision por computadora: Ultralytics YOLO
+- Lenguaje principal: Python 3.13
+
+## Estructura del repositorio
 
 ```text
 AgrovisionApi/
+  backend/
+    main.py
+    auth.py
+    detection.py
+    schemas.py
+  frontend/
+    src/
+      App.jsx
+      api.js
+      styles.css
+    package.json
+  data/
+    uploads/
+    outputs/
   models/
     stones/
       Agrovisionapi-stones.v2-stones.yolov8/
       runs/
-  README.md
+  iniciar_agrovisionapi.bat
+  iniciar_agrovisionapi.ps1
   requirements.txt
+  README.md
 ```
 
-## Instalacion
+## Requisitos
 
-1. Clonar repositorio:
+- Windows 10/11
+- Python 3.13
+- Node.js 18 o superior
+- npm
+
+Para entrenamiento e inferencia acelerada se recomienda GPU NVIDIA con CUDA.
+
+## Configuracion local
+
+### 1) Clonar el repositorio
 
 ```bash
 git clone git@github.com:jessvilla1975/AgroVisionApi.git
 cd AgroVisionApi
 ```
 
-2. Crear entorno virtual:
+### 2) Crear y activar entorno virtual
 
 ```bash
 python -m venv .venv
 ```
 
-3. Activar entorno:
-
-- PowerShell:
+PowerShell:
 
 ```bash
 .\.venv\Scripts\Activate.ps1
 ```
 
-- CMD:
+CMD:
 
 ```bash
 .\.venv\Scripts\activate.bat
 ```
 
-4. Instalar dependencias:
+### 3) Instalar dependencias de Python
 
 ```bash
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## Dataset (Roboflow YOLOv8)
-
-Para entrenamiento con Ultralytics YOLO, usar export de Roboflow en formato `YOLOv8`.
-
-El archivo `data.yaml` debe apuntar asi:
-
-```yaml
-train: train/images
-val: valid/images
-test: test/images
-nc: 2
-names: ['stones', 'weeds']
-```
-
-## Entrenamiento
-
-Comando recomendado inicial (GPU):
+### 4) Instalar dependencias del frontend
 
 ```bash
-python -c "from ultralytics import YOLO; model=YOLO('yolov8s.pt'); model.train(data=r'C:/ruta/a/data.yaml', epochs=120, imgsz=960, batch=8, device=0, workers=4, project=r'C:/ruta/a/runs', name='stones_v1')"
+cd frontend
+npm install
+cd ..
 ```
 
-Ejemplo con la estructura actual:
+## Ejecucion del sistema
 
-```bash
-python -c "from ultralytics import YOLO; model=YOLO('yolov8s.pt'); model.train(data=r'C:/Users/User/Desktop/orto/AgrovisionApi/models/stones/Agrovisionapi-stones.v2-stones.yolov8/data.yaml', epochs=120, imgsz=960, batch=8, device=0, workers=4, project=r'C:/Users/User/Desktop/orto/AgrovisionApi/models/stones/runs', name='stones_v1')"
-```
+### Opcion A: inicio automatico (Windows)
 
-## Validacion
+- `iniciar_agrovisionapi.bat`
+- `iniciar_agrovisionapi.ps1`
 
-```bash
-python -c "from ultralytics import YOLO; model=YOLO(r'C:/Users/User/Desktop/orto/AgrovisionApi/models/stones/runs/stones_v1/weights/best.pt'); model.val(data=r'C:/Users/User/Desktop/orto/AgrovisionApi/models/stones/Agrovisionapi-stones.v2-stones.yolov8/data.yaml', device=0)"
-```
+Ambos scripts levantan backend y frontend para uso local.
 
-## Inferencia
+### Opcion B: inicio manual
 
-```bash
-python -c "from ultralytics import YOLO; model=YOLO(r'C:/Users/User/Desktop/orto/AgrovisionApi/models/stones/runs/stones_v1/weights/best.pt'); model.predict(source=r'C:/ruta/a/imagenes', conf=0.25, save=True, project=r'C:/ruta/salidas', name='predict_stones')"
-```
-
-## Backend base para la app web
-
-Se incluye un backend con FastAPI en `backend/` para soportar:
-
-- Login inicial (usuario demo)
-- Datos para navbar/sidebar
-- Carga de imagen y deteccion de piedras con el modelo entrenado
-
-### Ejecutar backend
+Terminal 1 (backend):
 
 ```bash
 uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### Frontend React
+Terminal 2 (frontend):
 
 ```bash
 cd frontend
-npm install
 npm run dev
 ```
 
-Frontend: `http://localhost:3000`  
-Backend: `http://localhost:8000`
+URLs locales:
 
-### Arranque con un doble clic (Windows)
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:8000`
+- Swagger: `http://localhost:8000/docs`
 
-- Archivo: `iniciar_agrovisionapi.bat`
-- También disponible: `iniciar_agrovisionapi.ps1`
+## Modelo de deteccion
 
-Este ejecutable inicia backend y frontend automaticamente para correr la app completa en localhost.
+El backend carga el modelo entrenado desde:
 
-### Credenciales demo
+`models/stones/runs/stones_v1/weights/best.pt`
+
+Si el archivo no existe, el endpoint de prediccion responde error `500` indicando la ruta faltante.
+
+## Credenciales de prueba
 
 - Usuario: `admin`
-- Password: `admin`
+- Contrasena: `admin`
 
-### Endpoints principales
+## Endpoints disponibles
 
 - `GET /health`
 - `POST /auth/login`
-- `GET /auth/me` (Bearer token)
-- `GET /ui/navigation` (Bearer token)
-- `POST /pipeline/stones/predict` (Bearer token + archivo multipart)
+- `GET /auth/me` (requiere `Authorization: Bearer <token>`)
+- `GET /ui/navigation` (requiere `Authorization: Bearer <token>`)
+- `POST /pipeline/stones/predict` (requiere token + archivo multipart)
 
-### Ejemplo rapido (PowerShell)
+## Ejemplo de uso API (PowerShell)
 
-1. Login:
+### Login
 
 ```bash
 $body = @{ username = "admin"; password = "admin" } | ConvertTo-Json
@@ -153,31 +159,38 @@ $login = Invoke-RestMethod -Uri "http://localhost:8000/auth/login" -Method POST 
 $token = $login.access_token
 ```
 
-2. Prediccion de una imagen:
+### Prediccion
 
 ```bash
 $headers = @{ Authorization = "Bearer $token" }
 Invoke-RestMethod -Uri "http://localhost:8000/pipeline/stones/predict?conf=0.25" -Method POST -Headers $headers -Form @{ file = Get-Item "C:\ruta\imagen.jpg" }
 ```
 
-## Buenas practicas de versionado
+## Formato de respuesta de prediccion
 
-- No subir:
-  - entornos virtuales (`.venv*`)
-  - pesos de modelos (`*.pt`)
-  - resultados de entrenamiento (`runs/`)
-  - datasets pesados (`models/**/images`, `models/**/labels`)
-- Subir solo:
-  - codigo fuente
-  - scripts
-  - configuraciones (`data.yaml` y docs)
+La respuesta incluye:
 
-## Roadmap sugerido
+- `filename`
+- `total_detections`
+- `detections[]` con `cls_id`, `cls_name`, `confidence` y `bbox` (`x1`, `y1`, `x2`, `y2`)
+- `annotated_image_url` para visualizar o descargar el resultado anotado
 
-1. Separar datasets por tarea: piedras, malezas, plagas.
-2. Entrenar un modelo por clase y luego unificar en dataset multiclase final.
-3. Exponer endpoints API para:
-   - carga de imagen
-   - inferencia
-   - devolucion de cajas y clases en JSON
-4. Integrar frontend reutilizando estilos de AgrovisionOrto.
+## Dataset y entrenamiento
+
+El dataset de piedras se encuentra en:
+
+`models/stones/Agrovisionapi-stones.v2-stones.yolov8/`
+
+Entrenamiento base de referencia:
+
+```bash
+python -c "from ultralytics import YOLO; model=YOLO('yolov8s.pt'); model.train(data=r'C:/Users/User/Desktop/orto/AgrovisionApi/models/stones/Agrovisionapi-stones.v2-stones.yolov8/data.yaml', epochs=120, imgsz=960, batch=8, device=0, workers=4, project=r'C:/Users/User/Desktop/orto/AgrovisionApi/models/stones/runs', name='stones_v1')"
+```
+
+Validacion del modelo:
+
+```bash
+python -c "from ultralytics import YOLO; model=YOLO(r'C:/Users/User/Desktop/orto/AgrovisionApi/models/stones/runs/stones_v1/weights/best.pt'); model.val(data=r'C:/Users/User/Desktop/orto/AgrovisionApi/models/stones/Agrovisionapi-stones.v2-stones.yolov8/data.yaml', device=0)"
+```
+
+
