@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 2
+names: ['stones', 'weeds']
+
+roboflow:
+  workspace: pruebas-ua2g9
+  project: agrovisionapi-stones
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/pruebas-ua2g9/agrovisionapi-stones/dataset/2

@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Model weights and artifacts
+*.pt
+*.onnx
+*.engine
+*.tflite
+*.mlpackage
+
+# Training outputs
+runs/
+**/runs/
+
+# Large dataset assets
+models/**/train/images/
+models/**/train/labels/
+models/**/valid/images/
+models/**/valid/labels/
+models/**/test/images/
+models/**/test/labels/
+models/**/*.cache
+models/**/*.zip
+
+# Keep dataset configs and docs
+!models/**/data.yaml
+!models/**/README*.txt
