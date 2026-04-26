@@ -30,6 +30,10 @@ runs/
 **/runs/
 backend/data/
 
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
 # Large dataset assets
 models/**/train/images/
 models/**/train/labels/

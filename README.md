@@ -112,6 +112,24 @@ Se incluye un backend con FastAPI en `backend/` para soportar:
 uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
+### Frontend React
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend: `http://localhost:3000`  
+Backend: `http://localhost:8000`
+
+### Arranque con un doble clic (Windows)
+
+- Archivo: `iniciar_agrovisionapi.bat`
+- También disponible: `iniciar_agrovisionapi.ps1`
+
+Este ejecutable inicia backend y frontend automaticamente para correr la app completa en localhost.
+
 ### Credenciales demo
 
 - Usuario: `admin`
