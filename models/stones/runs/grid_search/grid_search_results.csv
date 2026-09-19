@@ -1,0 +1,13 @@
+trial_id,run_name,lr0,batch,optimizer,weight_decay,epochs,imgsz,mAP50,mAP50_95,precision,recall,duration_min,save_dir
+001,grid_001,0.001,8,SGD,0.0001,40,960,0.45401,0.1383,0.49862,0.5,7.26,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_001
+002,grid_002,0.001,8,SGD,0.0005,40,960,0.48072,0.14102,0.5474,0.52857,7.27,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_002
+003,grid_003,0.001,16,SGD,0.0001,40,960,0.32985,0.09771,0.33083,0.4,115.8,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_003
+004,grid_004,0.001,16,SGD,0.0005,40,960,0.37554,0.11727,0.38213,0.45064,87.2,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_004
+005,grid_005,0.005,8,SGD,0.0001,40,960,0.45714,0.15258,0.55624,0.44772,6.24,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_005
+006,grid_006,0.005,8,SGD,0.0005,40,960,0.46363,0.14142,0.5046,0.51429,6.22,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_006
+007,grid_007,0.005,16,SGD,0.0001,40,960,0.41685,0.14503,0.45393,0.44286,93.04,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_007
+008,grid_008,0.005,16,SGD,0.0005,40,960,0.46582,0.15597,0.45496,0.51429,92.68,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_008
+009,grid_009,0.01,8,SGD,0.0001,40,960,0.46831,0.13814,0.55541,0.41429,6.19,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_009
+010,grid_010,0.01,8,SGD,0.0005,40,960,0.47136,0.12796,0.57218,0.51429,6.19,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_010
+011,grid_011,0.01,16,SGD,0.0001,40,960,0.41811,0.15419,0.3914,0.48571,80.63,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_011
+012,grid_012,0.01,16,SGD,0.0005,40,960,0.4216,0.11925,0.60237,0.41124,153.86,C:\Users\User\Desktop\orto\AgrovisionApi\models\stones\runs\grid_012

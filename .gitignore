@@ -19,15 +19,12 @@ Thumbs.db
 *.log
 
 # Model weights and artifacts
-*.pt
 *.onnx
 *.engine
 *.tflite
 *.mlpackage
 
 # Training outputs
-runs/
-**/runs/
 backend/data/
 
 # Frontend
