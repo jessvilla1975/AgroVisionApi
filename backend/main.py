@@ -5,8 +5,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from .auth import authenticate_user, create_access_token, verify_token
-from .detection import OUTPUTS_DIR, run_stones_prediction
+from .detection import OUTPUTS_DIR, list_targets, run_prediction
 from .schemas import (
+    DetectionTarget,
+    DetectionTargetsResponse,
     LoginRequest,
     LoginResponse,
     NavigationResponse,
@@ -63,9 +65,44 @@ def get_navigation(_: UserOut = Depends(get_current_user)):
         sidebar=[
             NavItem(id="inicio", label="Inicio", icon="home", route="/dashboard"),
             NavItem(id="piedras", label="Pipeline Piedras", icon="scan-search", route="/pipeline/piedras"),
+            NavItem(id="malezas", label="Pipeline Malezas", icon="leaf", route="/pipeline/malezas"),
             NavItem(id="historial", label="Historial", icon="history", route="/historial"),
             NavItem(id="config", label="Configuracion", icon="settings", route="/configuracion"),
         ],
+    )
+
+
+@app.get("/pipeline/targets", response_model=DetectionTargetsResponse)
+def get_detection_targets(_: UserOut = Depends(get_current_user)):
+    return DetectionTargetsResponse(targets=list_targets())
+
+
+@app.post("/pipeline/predict", response_model=PredictResponse)
+async def predict(
+    file: UploadFile,
+    target: DetectionTarget = "stones",
+    conf: float = 0.25,
+    stones_task: str = "detection",
+    weeds_task: str = "detection",
+    stones_version: Optional[str] = None,
+    weeds_version: Optional[str] = None,
+    _: UserOut = Depends(get_current_user),
+):
+    versions = {
+        kind: version
+        for kind, version in {
+            "stones": stones_version,
+            "weeds": weeds_version,
+        }.items()
+        if version
+    }
+    tasks = {"stones": stones_task, "weeds": weeds_task}
+    return await run_prediction(
+        file,
+        target=target,
+        conf=conf,
+        tasks=tasks,
+        versions=versions,
     )
 
 
@@ -73,6 +110,33 @@ def get_navigation(_: UserOut = Depends(get_current_user)):
 async def predict_stones(
     file: UploadFile,
     conf: float = 0.25,
+    task: str = "detection",
+    version: Optional[str] = None,
     _: UserOut = Depends(get_current_user),
 ):
-    return await run_stones_prediction(file, conf=conf)
+    versions = {"stones": version} if version else None
+    return await run_prediction(
+        file,
+        target="stones",
+        conf=conf,
+        tasks={"stones": task},
+        versions=versions,
+    )
+
+
+@app.post("/pipeline/weeds/predict", response_model=PredictResponse)
+async def predict_weeds(
+    file: UploadFile,
+    conf: float = 0.25,
+    task: str = "detection",
+    version: Optional[str] = None,
+    _: UserOut = Depends(get_current_user),
+):
+    versions = {"weeds": version} if version else None
+    return await run_prediction(
+        file,
+        target="weeds",
+        conf=conf,
+        tasks={"weeds": task},
+        versions=versions,
+    )

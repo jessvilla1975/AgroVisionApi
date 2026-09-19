@@ -21,11 +21,33 @@ export async function fetchNavigation(token) {
   return res.json();
 }
 
-export async function predictStones(token, file, conf = 0.25) {
+export async function fetchDetectionTargets(token) {
+  const res = await fetch(`${API_BASE}/pipeline/targets`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error('No se pudieron cargar los tipos de detección');
+  return res.json();
+}
+
+export async function predictDetections(
+  token,
+  file,
+  target = 'stones',
+  conf = 0.25,
+  modelTasks = {},
+  modelVersions = {}
+) {
   const form = new FormData();
   form.append('file', file);
+  const params = new URLSearchParams({ target, conf: String(conf) });
+  Object.entries(modelTasks).forEach(([model, task]) => {
+    if (task) params.set(`${model}_task`, task);
+  });
+  Object.entries(modelVersions).forEach(([model, version]) => {
+    if (version) params.set(`${model}_version`, version);
+  });
 
-  const res = await fetch(`${API_BASE}/pipeline/stones/predict?conf=${conf}`, {
+  const res = await fetch(`${API_BASE}/pipeline/predict?${params}`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },
     body: form,
