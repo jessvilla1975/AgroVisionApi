@@ -1,0 +1,182 @@
+/* =====================================================================
+   AgroVision — Sistema de tema central
+   Paleta de colores agroindustrial de precisión (dark + light)
+   Todas las variables semánticas viven aquí. Los componentes deben
+   consumir SIEMPRE estas custom properties, nunca colores hardcodeados.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   MODO OSCURO  —  slate verde-azulado profundo + acento teal tecnológico
+   Pensado para acompañar mapas satelitales (Mapbox) que lucen mejor
+   sobre fondos oscuros. Sin negro puro.
+   --------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  /* Fondos */
+  --color-bg-base: #0d1417;        /* lienzo principal de la app */
+  --color-bg-surface: #131e22;     /* tarjetas, paneles, sidebars */
+  --color-bg-elevated: #1b2a30;    /* modales, dropdowns, tooltips */
+  --color-bg-subtle: #17242a;      /* filas alternas, tracks, separadores suaves */
+
+  /* Bordes */
+  --color-border: #25363c;
+  --color-border-strong: #3a5159;
+
+  /* Texto */
+  --color-text-primary: #e7f1ee;   /* off-white con temperatura fría/verde */
+  --color-text-secondary: #a3b7b1; /* labels, texto secundario */
+  --color-text-muted: #6b807a;     /* placeholders, deshabilitado */
+
+  /* Acento — verde-esmeralda tecnológico, sólido y elegante (menos neón) */
+  --color-accent: #1fbf8b;
+  --color-accent-hover: #18a878;
+  --color-accent-strong: #2ee0a5;       /* variante clara para degradados/brillos */
+  --color-accent-subtle: rgba(31, 191, 139, 0.14);
+  --color-accent-contrast: #04231b;     /* texto legible SOBRE el acento */
+  --gradient-accent: linear-gradient(135deg, #2ee0a5 0%, #1fbf8b 55%, #15a274 100%);
+  --shadow-accent: 0 6px 16px -4px rgba(31, 191, 139, 0.45);
+
+  /* Estados */
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #56a5ff;
+  --color-on-warning: #2a1c02;          /* texto sobre warning */
+  --color-on-danger: #ffffff;           /* texto sobre danger */
+
+  /* Fondos suaves de estado (badges / highlights) */
+  --color-success-subtle: rgba(52, 211, 153, 0.15);
+  --color-warning-subtle: rgba(251, 191, 36, 0.15);
+  --color-danger-subtle: rgba(248, 113, 113, 0.15);
+  --color-info-subtle: rgba(86, 165, 255, 0.15);
+
+  /* Mapa */
+  --color-map-overlay: rgba(13, 20, 23, 0.82);
+
+  /* Terminal (LogViewer) */
+  --color-terminal-bg: #0a1013;
+  --color-terminal-text: #c3d0cb;
+
+  /* CTA llamativo — ámbar/naranja */
+  --color-cta: #f59e0b;
+  --color-cta-hover: #d97706;
+  --color-cta-strong: #fbbf24;
+  --color-cta-subtle: rgba(245, 158, 11, 0.20);
+  --color-cta-contrast: #1c1408;
+  --gradient-cta: linear-gradient(135deg, #fbbf24 0%, #fbbf24 55%, #fbbf24 100%);
+  --shadow-cta: 0 4px 14px -3px rgba(245, 158, 11, 0.50);
+
+  /* Sombras */
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-modal: 0 18px 50px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------
+   MODO CLARO  —  crema gris-cálido + acento teal-verde profundo
+   Sin blanco puro ni grises genéricos. Temperatura cálida.
+   --------------------------------------------------------------------- */
+:root[data-theme="light"] {
+  /* Fondos */
+  --color-bg-base: #e8ece5;        /* lienzo cálido gris-verdoso */
+  --color-bg-surface: #f5f7f1;     /* tarjetas, paneles, sidebars */
+  --color-bg-elevated: #fbfcf8;    /* modales, dropdowns (casi blanco cálido) */
+  --color-bg-subtle: #eef1ea;      /* filas alternas, tracks */
+
+  /* Bordes */
+  --color-border: #d3d9cc;
+  --color-border-strong: #b1bba8;
+
+  /* Texto */
+  --color-text-primary: #16221e;   /* slate verde muy oscuro */
+  --color-text-secondary: #47554f; /* labels, texto secundario */
+  --color-text-muted: #76847d;     /* placeholders, deshabilitado */
+
+  /* Acento — verde-esmeralda profundo, saturado para legibilidad en claro */
+  --color-accent: #0c8f63;
+  --color-accent-hover: #097852;
+  --color-accent-strong: #14a875;       /* variante clara para degradados */
+  --color-accent-subtle: rgba(12, 143, 99, 0.12);
+  --color-accent-contrast: #ffffff;     /* texto legible SOBRE el acento */
+  --gradient-accent: linear-gradient(135deg, #14a875 0%, #0c8f63 55%, #097852 100%);
+  --shadow-accent: 0 6px 16px -5px rgba(12, 143, 99, 0.40);
+
+  /* Estados (ajustados para contraste en fondo claro) */
+  --color-success: #11875a;
+  --color-warning: #b87708;
+  --color-danger: #cf4039;
+  --color-info: #2f6fd6;
+  --color-on-warning: #ffffff;          /* texto sobre warning */
+  --color-on-danger: #ffffff;           /* texto sobre danger */
+
+  /* Fondos suaves de estado */
+  --color-success-subtle: rgba(17, 135, 90, 0.12);
+  --color-warning-subtle: rgba(184, 119, 8, 0.14);
+  --color-danger-subtle: rgba(207, 64, 57, 0.12);
+  --color-info-subtle: rgba(47, 111, 214, 0.12);
+
+  /* Mapa */
+  --color-map-overlay: rgba(245, 247, 241, 0.85);
+
+  /* Terminal (LogViewer) — mantiene look "consola" oscura aún en claro */
+  --color-terminal-bg: #12201c;
+  --color-terminal-text: #cfdbd4;
+
+  /* CTA llamativo — ámbar profundo para buen contraste en fondo claro */
+  --color-cta: #d97706;
+  --color-cta-hover: #b45309;
+  --color-cta-strong: #f59e0b;
+  --color-cta-subtle: rgba(217, 119, 6, 0.16);
+  --color-cta-contrast: #1c1408;
+  --gradient-cta: linear-gradient(135deg, #fbbf24 0%, #fbbf24 55%, #fbbf24 100%);
+  --shadow-cta: 0 4px 14px -4px rgba(217, 119, 6, 0.40);
+
+  /* Sombras */
+  --shadow-card: 0 4px 14px rgba(31, 45, 38, 0.10);
+  --shadow-modal: 0 18px 50px rgba(31, 45, 38, 0.22);
+
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------
+   ALIASES DE COMPATIBILIDAD
+   Variables heredadas usadas por componentes que aún no migran al
+   nuevo esquema semántico. Apuntan a la paleta nueva para que el
+   cambio de tema funcione globalmente sin tocar cada archivo.
+   --------------------------------------------------------------------- */
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  --bg: var(--color-bg-base);
+  --surface: var(--color-bg-surface);
+  --surface2: var(--color-bg-elevated);
+  --border: var(--color-border);
+  --text: var(--color-text-primary);
+  --text-dim: var(--color-text-secondary);
+  --primary: var(--color-accent);
+  --primary-hover: var(--color-accent-hover);
+  --success: var(--color-success);
+  --danger: var(--color-danger);
+  --warning: var(--color-warning);
+  --accent: var(--color-info);
+}
+
+/* ---------------------------------------------------------------------
+   TRANSICIÓN SUAVE AL CAMBIAR DE TEMA
+   Se aplica a todos los elementos. El canvas de Mapbox no se ve
+   afectado porque pinta sobre su propio <canvas> (no usa estos colores).
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  transition: background-color 200ms ease, color 200ms ease,
+    border-color 200ms ease;
+}
+
+/* Respetar usuarios que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

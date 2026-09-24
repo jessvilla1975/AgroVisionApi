@@ -44,3 +44,22 @@ pruebas modelos/
 # Keep dataset configs and docs
 !models/**/data.yaml
 !models/**/README*.txt
+
+# Image files
+*.[aA][vV][iI][fF]
+*.[bB][mM][pP]
+*.[gG][iI][fF]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[iI][cC][oO]
+*.[jJ][pP][2]
+*.[jJ][pP][eE]
+*.[jJ][pP][eE][gG]
+*.[jJ][pP][gG]
+*.[pP][nN][gG]
+*.[sS][vV][gG]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[wW][eE][bB][pP]
+
+datasets/

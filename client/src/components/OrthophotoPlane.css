@@ -1,0 +1,30 @@
+.orthophoto-plane {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+}
+
+.orthophoto-map {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.orthophoto-map .mapboxgl-map,
+.orthophoto-map .mapboxgl-canvas-container,
+.orthophoto-map .mapboxgl-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.orthophoto-loader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

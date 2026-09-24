@@ -1,0 +1,427 @@
+.cmp {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Toolbar / selector ── */
+.cmp-toolbar {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+}
+
+.cmp-toolbar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cmp-toolbar-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* ── Desplegable multi-selección con búsqueda ── */
+.cmp-dropdown { position: relative; min-width: 240px; }
+
+.cmp-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 240px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.cmp-dropdown-trigger:hover { border-color: var(--color-border-strong); }
+.cmp-dropdown-trigger.open { border-color: var(--color-accent); }
+
+.cmp-dropdown-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmp-dropdown-caret {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  transition: transform 0.15s;
+}
+
+.cmp-dropdown-trigger.open .cmp-dropdown-caret { transform: rotate(180deg); }
+
+.cmp-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  width: 300px;
+  max-width: 88vw;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+.cmp-dropdown-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.cmp-dropdown-search input {
+  border: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  width: 100%;
+  outline: none;
+}
+
+.cmp-dropdown-actions {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cmp-dropdown-actions button {
+  flex: 1;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.cmp-dropdown-actions button:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+.cmp-dropdown-list {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.cmp-dropdown-empty {
+  padding: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.cmp-dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.cmp-dropdown-option:hover { background: var(--color-bg-subtle); }
+
+.cmp-dropdown-option input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cmp-dropdown-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cmp-dropdown-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmp-dropdown-tag {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: var(--color-bg-subtle);
+  border-radius: 10px;
+  padding: 2px 7px;
+  flex-shrink: 0;
+}
+
+.cmp-select {
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.cmp-select:focus { outline: none; border-color: var(--color-accent); }
+
+.cmp-empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  border: 1px dashed var(--color-border);
+  border-radius: 10px;
+}
+
+/* ── Indicadores ── */
+.cmp-indicators {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.cmp-indicator-hint {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  padding: 6px 2px;
+}
+
+.cmp-indicator {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.cmp-indicator-name {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cmp-indicator-values {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cmp-indicator-values em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.cmp-indicator-delta {
+  font-size: 13px;
+  font-weight: 700;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.cmp-indicator-delta.good {
+  color: var(--color-success);
+  background: var(--color-success-subtle);
+}
+
+.cmp-indicator-delta.bad {
+  color: var(--color-danger);
+  background: var(--color-danger-subtle);
+}
+
+.cmp-indicator-projects {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.cmp-indicator-hint-inline {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* ── Card genérica ── */
+.cmp-card {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg-surface);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.cmp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.cmp-card-header h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.cmp-legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cmp-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.cmp-legend-item i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+/* ── Gráfica SVG ── */
+.cmp-chart-scroll { overflow-x: auto; }
+.cmp-chart { display: block; }
+
+.cmp-grid { stroke: var(--color-border); stroke-width: 1; stroke-dasharray: 3 4; }
+.cmp-bar { transition: opacity 0.15s; }
+.cmp-bar:hover { opacity: 0.82; }
+.cmp-bar-empty { fill: var(--color-border-strong); }
+
+.cmp-bar-val {
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--color-text-secondary);
+  text-anchor: middle;
+}
+
+.cmp-axis-x {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--color-text-secondary);
+  text-anchor: middle;
+}
+
+/* ── Ortomosaicos lado a lado ── */
+.cmp-ortho-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.cmp-ortho { margin: 0; }
+
+.cmp-ortho-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-bg-subtle);
+}
+
+.cmp-ortho-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cmp-ortho-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.cmp-ortho-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 12px;
+}
+
+.cmp-ortho-fallback span {
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.cmp-ortho figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 2px 0;
+}
+
+.cmp-ortho figcaption strong {
+  font-size: 12px;
+  color: var(--color-text-primary);
+}
+
+.cmp-ortho figcaption span {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,9 @@
+{
+  "model": "stones",
+  "task": "detection",
+  "version": "stones_20260920_181311",
+  "dataset": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stones\\Agrovisionapi-stones.v4-stonesv1.1.2.yolov8\\data.yaml",
+  "base_model": "yolov8n.pt",
+  "epochs": 120,
+  "installed_at": "2026-09-20T18:25:21"
+}

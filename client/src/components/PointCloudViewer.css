@@ -1,0 +1,132 @@
+.pointcloud-viewer-root {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  height: min(52vh, 520px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a0a0c;
+}
+
+.pointcloud-viewer-canvas-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.pointcloud-viewer-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.pointcloud-viewer-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 12, 0.75);
+  color: var(--text-dim);
+  font-size: 14px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pointcloud-viewer-error {
+  color: #ff8a8a;
+  padding: 16px;
+  text-align: center;
+}
+
+.pointcloud-viewer-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  z-index: 1;
+  pointer-events: none;
+  max-width: 90%;
+}
+
+.pointcloud-legend {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: min(260px, calc(100% - 20px));
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(18, 20, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+.pointcloud-legend-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f0f2f8;
+  letter-spacing: 0.02em;
+}
+
+.pointcloud-legend-text {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(230, 232, 240, 0.82);
+}
+
+.pointcloud-legend-text strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.pointcloud-legend-z {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  color: rgba(200, 210, 255, 0.95);
+  line-height: 1.4;
+}
+
+.pointcloud-legend-scale {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pointcloud-legend-scale-low,
+.pointcloud-legend-scale-high {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+
+.pointcloud-legend-gradient {
+  height: 12px;
+  border-radius: 4px;
+  /* Aproximación a la escala Viridis (bajo → alto) */
+  background: linear-gradient(
+    90deg,
+    #440154 0%,
+    #414487 18%,
+    #2a788e 38%,
+    #22a884 58%,
+    #7ad151 78%,
+    #fde725 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.pointcloud-legend-meta {
+  margin: 0;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.35;
+}

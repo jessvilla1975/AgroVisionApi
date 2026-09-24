@@ -1,0 +1,40 @@
+.download-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.download-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.download-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--surface2);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+
+.download-item:hover {
+  border-color: var(--primary);
+  background: var(--color-accent-subtle);
+}
+
+.dl-icon { font-size: 16px; }
+.dl-label { flex: 1; }
+
+.dl-arrow {
+  color: var(--text-dim);
+  transition: color 0.15s;
+}
+
+.download-item:hover .dl-arrow { color: var(--primary); }
