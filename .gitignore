@@ -40,7 +40,7 @@ models/**/test/images/
 models/**/test/labels/
 models/**/*.cache
 models/**/*.zip
-
+pruebas modelos/
 # Keep dataset configs and docs
 !models/**/data.yaml
 !models/**/README*.txt
