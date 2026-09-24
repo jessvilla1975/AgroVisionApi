@@ -12,6 +12,10 @@ export default function ProjectSelector({ currentProject, onSelect }) {
   const [deleteConfirm, setDeleteConfirm] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  const [editingName, setEditingName] = useState(null);
+  const [draftName, setDraftName] = useState('');
+  const [renaming, setRenaming] = useState(false);
+  const [renameError, setRenameError] = useState('');
 
   function loadProjects() {
     fetch(`${API}/projects`).then(r => r.json()).then(setProjects).catch(() => {});
@@ -36,6 +40,52 @@ export default function ProjectSelector({ currentProject, onSelect }) {
       onSelect(data.project);
     } catch { /* ignore */ }
     setCreating(false);
+  }
+
+  function startRename(event, projectName) {
+    event.stopPropagation();
+    setEditingName(projectName);
+    setDraftName(projectName);
+    setRenameError('');
+  }
+
+  function cancelRename() {
+    if (renaming) return;
+    setEditingName(null);
+    setDraftName('');
+    setRenameError('');
+  }
+
+  async function saveRename(event) {
+    event.preventDefault();
+    const nextName = draftName.trim();
+    if (!editingName || !nextName) return;
+    if (nextName === editingName) {
+      cancelRename();
+      return;
+    }
+    setRenaming(true);
+    setRenameError('');
+    try {
+      const response = await fetch(`${API}/projects/${encodeURIComponent(editingName)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: nextName })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setRenameError(data.error || 'No se pudo renombrar el proyecto');
+        setRenaming(false);
+        return;
+      }
+      if (currentProject === editingName) onSelect(data.project);
+      setEditingName(null);
+      setDraftName('');
+      loadProjects();
+    } catch {
+      setRenameError('No se pudo conectar con el servidor');
+    }
+    setRenaming(false);
   }
 
   function openDeleteModal(e, projectName) {
@@ -82,10 +132,35 @@ export default function ProjectSelector({ currentProject, onSelect }) {
         <label className="section-label">Proyecto</label>
         <div className="project-list">
           {projects.map(p => (
-            <button
+            editingName === p.name ? (
+              <form key={p.name} className="project-rename-form" onSubmit={saveRename}>
+                <input
+                  type="text"
+                  value={draftName}
+                  onChange={(event) => { setDraftName(event.target.value); setRenameError(''); }}
+                  disabled={renaming}
+                  autoFocus
+                  aria-label="Nuevo nombre del proyecto"
+                  onKeyDown={(event) => { if (event.key === 'Escape') cancelRename(); }}
+                />
+                <button type="submit" disabled={renaming || !draftName.trim()} title="Guardar nombre">
+                  {renaming ? '…' : '✓'}
+                </button>
+                <button type="button" onClick={cancelRename} disabled={renaming} title="Cancelar">✕</button>
+              </form>
+            ) : (
+            <div
               key={p.name}
               className={`project-item ${p.name === currentProject ? 'active' : ''}`}
               onClick={() => onSelect(p.name)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  onSelect(p.name);
+                }
+              }}
+              role="button"
+              tabIndex={0}
             >
               <span className="project-name">{p.name}</span>
               <span className="project-item-right">
@@ -93,6 +168,18 @@ export default function ProjectSelector({ currentProject, onSelect }) {
                   {p.hasOrtho && <span className="badge badge-success">ortomosaico</span>}
                   {p.hasPolygons && <span className="badge badge-info">listo</span>}
                 </span>
+                <button
+                  className="project-edit-btn"
+                  title="Editar nombre"
+                  onClick={(event) => startRename(event, p.name)}
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" strokeWidth="2"
+                    strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/>
+                  </svg>
+                </button>
                 <button
                   className="project-delete-btn"
                   title="Eliminar proyecto"
@@ -108,8 +195,10 @@ export default function ProjectSelector({ currentProject, onSelect }) {
                   </svg>
                 </button>
               </span>
-            </button>
+            </div>
+            )
           ))}
+          {renameError && <div className="project-rename-error">{renameError}</div>}
         </div>
         <form className="new-project-form" onSubmit={createProject}>
           <input

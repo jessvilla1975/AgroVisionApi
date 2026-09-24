@@ -161,7 +161,7 @@ def main():
 
                 tile_points = np.rint(polygon).astype(np.int32).reshape((-1, 1, 2))
                 cv2.fillPoly(color_overlay, [tile_points], color_bgr)
-                cv2.polylines(annotated, [tile_points], True, color_bgr, 2, cv2.LINE_AA)
+                cv2.polylines(annotated, [tile_points], True, color_bgr, 1, cv2.LINE_AA)
 
                 preview_points = np.asarray(
                     [[(tile_x + x) * sx, (tile_y + y) * sy] for x, y in polygon],
@@ -178,14 +178,14 @@ def main():
                     (int(x1), int(y1)),
                     (int(x2), int(y2)),
                     color_bgr,
-                    2,
+                    1,
                 )
                 cv2.rectangle(
                     preview,
                     (int(gx1 * sx), int(gy1 * sy)),
                     (int(gx2 * sx), int(gy2 * sy)),
                     color_bgr,
-                    2,
+                    1,
                 )
 
             all_detections.append(
@@ -224,7 +224,7 @@ def main():
                 cls_id = int(box.cls.item())
                 _, color_bgr = class_color(cls_id, args.color)
                 points = np.rint(mask_polygons[detection_index]).astype(np.int32).reshape((-1, 1, 2))
-                cv2.polylines(annotated, [points], True, color_bgr, 2, cv2.LINE_AA)
+                cv2.polylines(annotated, [points], True, color_bgr, 1, cv2.LINE_AA)
         for label_x, label_y, label_text, label_color in tile_labels:
             draw_detection_label(
                 annotated, label_x, label_y, label_text, label_color

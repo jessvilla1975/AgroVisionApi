@@ -32,7 +32,13 @@
 .project-item:hover { border-color: var(--color-border-strong); background: var(--color-bg-elevated); }
 .project-item.active { border-color: var(--color-accent); background: var(--color-accent-subtle); }
 
-.project-name { font-weight: 500; }
+.project-name {
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 .project-badges { display: flex; gap: 4px; }
 
@@ -112,6 +118,83 @@
   background: var(--color-danger-subtle);
   border-color: var(--color-danger);
   color: var(--color-danger);
+}
+
+.project-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--color-text-muted);
+  padding: 3px 5px;
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1;
+}
+
+.project-edit-btn:hover {
+  background: var(--color-accent-subtle);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.project-rename-form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.project-rename-form input {
+  flex: 1;
+  min-width: 0;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  padding: 6px 8px;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.project-rename-form input:focus {
+  border-color: var(--color-accent);
+}
+
+.project-rename-form button {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.project-rename-form button[type="submit"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: 700;
+}
+
+.project-rename-form button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.project-rename-error {
+  color: var(--color-danger);
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 0 2px;
 }
 
 /* ── Delete confirmation modal ── */

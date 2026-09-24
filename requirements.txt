@@ -1,13 +1,36 @@
+# Dependencias Python de AgroVision.
+# Instalación desde la raíz del proyecto:
+#   pip install -r requirements.txt
+#
+# Para soporte GPU (recomendado en la detección):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r requirements.txt
+
+# Detección (YOLO) y modelos
 ultralytics==8.4.41
 torch==2.11.0
 torchvision==0.26.0
+
+# Imagen, numérico y gráficos
 numpy==2.4.3
 opencv-python==4.13.0.92
 scipy==1.17.1
 matplotlib==3.10.9
-PyYAML==6.0.3
 Pillow==12.1.1
+PyYAML==6.0.3
+
+# API de contraste de imagen
+Flask==3.1.3
+
+# API auxiliar
 fastapi==0.115.0
 uvicorn==0.30.6
 python-multipart==0.0.9
 PyJWT==2.9.0
+
+# Nube de puntos y georreferenciación del ortomosaico
+plyfile==1.1.5
+laspy==2.7.0
+tifffile==2026.9.20
+pyproj==3.8.0
+rasterio==1.5.1

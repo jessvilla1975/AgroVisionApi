@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import ZoomableImage from './ZoomableImage';
 import './ImageLightbox.css';
 
 export default function ImageLightbox({ src, title, downloadName, onClose }) {
@@ -50,7 +51,7 @@ export default function ImageLightbox({ src, title, downloadName, onClose }) {
           </div>
         </div>
         <div className="lightbox-image-wrapper">
-          <img src={src} alt={title} />
+          <ZoomableImage src={src} alt={title} fit="contain" />
         </div>
       </div>
     </div>

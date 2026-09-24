@@ -16,6 +16,34 @@ export class FileSystemProjectRepository {
     return { name, path: projectPath };
   }
 
+  rename(currentName, nextName) {
+    const from = path.join(this.datasetsPath, currentName);
+    const to = path.join(this.datasetsPath, nextName);
+    if (!this.fileSystem.existsSync(from)) {
+      throw new Error('Proyecto no encontrado');
+    }
+    if (currentName === nextName) return this.describe(currentName);
+
+    const sameIgnoringCase = currentName.toLowerCase() === nextName.toLowerCase();
+    if (!sameIgnoringCase && this.fileSystem.existsSync(to)) {
+      throw new Error('Ya existe un proyecto con ese nombre');
+    }
+
+    try {
+      if (sameIgnoringCase) {
+        const temporary = path.join(this.datasetsPath, `${currentName}.__renaming__`);
+        this.fileSystem.renameSync(from, temporary);
+        this.fileSystem.renameSync(temporary, to);
+      } else {
+        this.fileSystem.renameSync(from, to);
+      }
+    } catch {
+      throw new Error('No se pudo renombrar el proyecto. Cierra los archivos en uso e inténtalo de nuevo.');
+    }
+
+    return this.describe(nextName);
+  }
+
   list() {
     if (!this.fileSystem.existsSync(this.datasetsPath)) return [];
     return this.fileSystem.readdirSync(this.datasetsPath, { withFileTypes: true })

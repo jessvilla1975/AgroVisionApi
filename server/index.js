@@ -126,7 +126,15 @@ const pendingDeletions = new Map();
 app.use('/api/detection', createDetectionCatalogRouter(modelCatalog));
 app.use('/api/projects', createProjectCatalogRouter(
   projectCatalog,
-  (projectName) => { currentProject = projectName; }
+  (projectName) => { currentProject = projectName; },
+  (previousName, nextName) => {
+    if (currentProject === previousName) currentProject = nextName;
+  },
+  async (previousName) => {
+    if (currentProject !== previousName) return;
+    await stopProjectActivity(previousName);
+    sharp.cache(false);
+  }
 ));
 
 function sleep(ms) {
@@ -1709,13 +1717,13 @@ app.get('/api/projects/:project/detection/model/tiles/combined/:filename', async
           .join(' ');
         shapes.push(
           `<polygon points="${points}" fill="${color}" fill-opacity="0.32" ` +
-          `stroke="${color}" stroke-width="2"/>`
+          `stroke="${color}" stroke-width="1"/>`
         );
       } else if (box) {
         shapes.push(
           `<rect x="${box.x1}" y="${box.y1}" width="${Math.max(1, box.x2 - box.x1)}" ` +
           `height="${Math.max(1, box.y2 - box.y1)}" fill="none" ` +
-          `stroke="${color}" stroke-width="2"/>`
+          `stroke="${color}" stroke-width="1"/>`
         );
       }
 

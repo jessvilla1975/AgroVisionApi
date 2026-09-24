@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import OrthophotoPlane from './OrthophotoPlane';
+import StyledSelect from './StyledSelect';
 import {
   detectionCombinedTileUrl,
   getDetectionModels,
@@ -232,29 +233,42 @@ export default function ModelDetectionPanel({
         <div className="stones-toolbar-row">
           <label className="despob-param">
             <span>Modelo</span>
-            <select value={modelId} onChange={(event) => selectModel(event.target.value)} disabled={running}>
-              {models.map((model) => (
-                <option key={model.id} value={model.id} disabled={!model.available}>
-                  {model.label}{model.available ? '' : ' (sin pesos)'}
-                </option>
-              ))}
-            </select>
+            <StyledSelect
+              ariaLabel="Modelo"
+              value={modelId}
+              disabled={running}
+              onChange={selectModel}
+              options={models.map((model) => ({
+                value: model.id,
+                label: `${model.label}${model.available ? '' : ' (sin pesos)'}`,
+                disabled: !model.available
+              }))}
+            />
           </label>
           <label className="despob-param">
             <span>Tarea</span>
-            <select value={task} onChange={(event) => selectTask(event.target.value)} disabled={running}>
-              {Object.entries(tasks)
+            <StyledSelect
+              ariaLabel="Tarea"
+              value={task}
+              disabled={running}
+              onChange={selectTask}
+              options={Object.entries(tasks)
                 .filter(([, taskVersions]) => taskVersions.length)
-                .map(([taskId]) => (
-                  <option key={taskId} value={taskId}>{TASK_LABELS[taskId] || taskId}</option>
-                ))}
-            </select>
+                .map(([taskId]) => ({
+                  value: taskId,
+                  label: TASK_LABELS[taskId] || taskId
+                }))}
+            />
           </label>
           <label className="despob-param">
             <span>Versión entrenada</span>
-            <select value={version} onChange={(event) => setVersion(event.target.value)} disabled={running}>
-              {versions.map((item) => <option key={item} value={item}>{item}</option>)}
-            </select>
+            <StyledSelect
+              ariaLabel="Versión entrenada"
+              value={version}
+              disabled={running}
+              onChange={setVersion}
+              options={versions.map((item) => ({ value: item, label: item }))}
+            />
           </label>
           <button
             className="stones-run-btn"
@@ -307,6 +321,7 @@ export default function ModelDetectionPanel({
                   >
                     <div className="stones-tile-thumb">
                       <img src={source} alt={item.tile} loading="lazy" />
+                      <span className="stones-tile-overlay">Ampliar</span>
                       <span
                         className="stones-tile-model"
                         style={{ '--model-color': item.color }}

@@ -208,7 +208,7 @@ export default function OrthophotoPlane({
               type="line"
               paint={{
                 'line-color': ['get', 'color'],
-                'line-width': 2,
+                'line-width': 1,
                 'line-opacity': 1,
               }}
             />

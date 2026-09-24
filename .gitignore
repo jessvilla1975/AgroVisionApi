@@ -4,6 +4,12 @@ __pycache__/
 *.pyd
 *.pyo
 
+# Secretos de entorno
+.env
+.env.*
+!.env.example
+!**/.env.example
+
 # Virtual environments
 .venv/
 .venv*/
@@ -27,8 +33,10 @@ Thumbs.db
 # Training outputs
 backend/data/
 
+# Dependencias de Node
+node_modules/
+
 # Frontend
-frontend/node_modules/
 frontend/dist/
 
 # Large dataset assets
@@ -63,5 +71,3 @@ pruebas modelos/
 *.[wW][eE][bB][pP]
 
 datasets/
-
-node_modules/

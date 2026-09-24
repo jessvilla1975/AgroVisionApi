@@ -22,6 +22,10 @@
   -webkit-user-drag: none;
 }
 
+.zi img.zi-fit-contain {
+  object-fit: contain;
+}
+
 .zi-controls {
   position: absolute;
   bottom: 8px;

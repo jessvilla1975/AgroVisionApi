@@ -110,7 +110,7 @@ def main():
             overlay = img.copy()
             cv2.fillPoly(overlay, [points], color)
             cv2.addWeighted(overlay, 0.32, img, 0.68, 0, img)
-            cv2.polylines(img, [points], True, color, 2, cv2.LINE_AA)
+            cv2.polylines(img, [points], True, color, 1, cv2.LINE_AA)
         elif box:
             x1 = int(round(box["x1"] * sx))
             y1 = int(round(box["y1"] * sy))

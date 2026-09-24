@@ -62,3 +62,18 @@ test('FileSystemProjectRepository informa ortomosaico y teselas', (t) => {
     hasPolygons: true
   }]);
 });
+
+test('FileSystemProjectRepository renombra la carpeta del proyecto', (t) => {
+  const datasets = temporaryDirectory(t);
+  const repository = new FileSystemProjectRepository(datasets);
+  repository.create('Lote Norte');
+  fs.writeFileSync(path.join(datasets, 'Lote Norte', 'nota.txt'), 'ok');
+
+  const renamed = repository.rename('Lote Norte', 'Lote Sur');
+
+  assert.equal(renamed.name, 'Lote Sur');
+  assert.equal(fs.existsSync(path.join(datasets, 'Lote Norte')), false);
+  assert.equal(fs.readFileSync(path.join(datasets, 'Lote Sur', 'nota.txt'), 'utf8'), 'ok');
+  repository.create('Otro');
+  assert.throws(() => repository.rename('Lote Sur', 'Otro'), /Ya existe un proyecto/);
+});

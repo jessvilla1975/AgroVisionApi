@@ -5,7 +5,7 @@ const MIN_SCALE = 1;
 const MAX_SCALE = 8;
 
 /* Imagen con zoom (rueda / botones) y desplazamiento (arrastre). */
-export default function ZoomableImage({ src, alt, fallback = null }) {
+export default function ZoomableImage({ src, alt, fallback = null, fit = 'cover' }) {
   const containerRef = useRef(null);
   const stateRef = useRef({ scale: 1, x: 0, y: 0 });
   const dragRef = useRef(null);
@@ -102,6 +102,7 @@ export default function ZoomableImage({ src, alt, fallback = null }) {
         src={src}
         alt={alt}
         loading="lazy"
+        className={fit === 'contain' ? 'zi-fit-contain' : undefined}
         draggable={false}
         onError={() => setError(true)}
       />
