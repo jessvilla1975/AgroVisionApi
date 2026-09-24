@@ -63,3 +63,5 @@ pruebas modelos/
 *.[wW][eE][bB][pP]
 
 datasets/
+
+node_modules/
