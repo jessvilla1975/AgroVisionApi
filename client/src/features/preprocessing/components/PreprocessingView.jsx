@@ -1,6 +1,6 @@
-import PolygonsPanel from '../../../components/PolygonsPanel';
-import PreprocessPanel from '../../../components/PreprocessPanel';
-import { apiUrl } from '../../../shared/config/api';
+import PolygonsPanel from './PolygonsPanel';
+import PreprocessPanel from './PreprocessPanel';
+import { preprocessedImageUrl } from '../api/preprocessApi';
 import ProjectSidebar from '../../projects/components/ProjectSidebar';
 
 function ProcessedTiles({ project, tiles, onImageClick }) {
@@ -24,9 +24,7 @@ function ProcessedTiles({ project, tiles, onImageClick }) {
       </div>
       <div className="preprocess-grid">
         {tiles.map((tile) => {
-          const source = apiUrl(
-            `/projects/${encodeURIComponent(project)}/preprocessed/${encodeURIComponent(tile.name)}`
-          );
+          const source = preprocessedImageUrl(project, tile.name);
           return (
             <div key={tile.name} className="pp-card" title={tile.name}>
               <button className="pp-thumb" onClick={() => onImageClick(source, tile.name)}>
@@ -59,8 +57,10 @@ export default function PreprocessingView({
   preprocessRefresh,
   preprocessProgress,
   preprocessStatus,
+  preprocessMessage,
   preprocessTiles,
-  onTilesUpdate
+  onTilesUpdate,
+  onResetPreprocess,
 }) {
   return (
     <div className="screen-grid">
@@ -96,8 +96,10 @@ export default function PreprocessingView({
                 refreshTrigger={preprocessRefresh}
                 preprocessProgress={preprocessProgress}
                 preprocessStatus={preprocessStatus}
+                preprocessMessage={preprocessMessage}
                 hideGrid
                 onTilesUpdate={onTilesUpdate}
+                onResetPreprocess={onResetPreprocess}
               />
             </div>
 

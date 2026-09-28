@@ -10,6 +10,12 @@ export class ProjectCatalog {
     return this.projectRepository.create(name);
   }
 
+  rename(rawCurrentName, rawNextName) {
+    const currentName = new ProjectName(rawCurrentName).toString();
+    const nextName = new ProjectName(rawNextName).toString();
+    return this.projectRepository.rename(currentName, nextName);
+  }
+
   list() {
     return this.projectRepository.list();
   }

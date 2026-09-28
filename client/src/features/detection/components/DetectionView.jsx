@@ -1,4 +1,4 @@
-import ModelDetectionPanel from '../../../components/ModelDetectionPanel';
+import ModelDetectionPanel from './ModelDetectionPanel';
 import ProjectSidebar from '../../projects/components/ProjectSidebar';
 
 export default function DetectionView({

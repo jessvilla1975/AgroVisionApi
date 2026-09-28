@@ -1,0 +1,827 @@
+.stones-detection-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ── Toolbar ── */
+.stones-toolbar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex-shrink: 0;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 24%, var(--border));
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 38%),
+    linear-gradient(145deg, color-mix(in srgb, var(--surface) 97%, transparent), var(--color-bg-subtle));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.stones-toolbar::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--color-accent), var(--color-success));
+  content: '';
+}
+
+.stones-toolbar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 2px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+}
+
+.stones-toolbar-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stones-toolbar-heading strong {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: -0.15px;
+}
+
+.stones-toolbar-heading span {
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.stones-saved-runs {
+  padding: 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--color-success) 55%, transparent);
+  border-radius: 999px;
+  background: var(--color-success-subtle);
+  color: var(--color-success) !important;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stones-toolbar-row {
+  display: grid;
+  grid-template-columns:
+    minmax(120px, 0.8fr)
+    minmax(170px, 1.15fr)
+    minmax(145px, 0.95fr)
+    minmax(170px, auto)
+    minmax(140px, auto);
+  align-items: end;
+  gap: 14px;
+}
+
+.stones-toolbar-row .despob-param {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.stones-toolbar-row .despob-param > span {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.stones-toolbar-row .despob-param select {
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 38px 0 13px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 9px;
+  outline: none;
+  background-color: var(--color-bg-elevated);
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-text-secondary) 50%),
+    linear-gradient(135deg, var(--color-text-secondary) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 19px, calc(100% - 12px) 19px;
+  background-repeat: no-repeat;
+  background-size: 5px 5px, 5px 5px;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.stones-toolbar-row .despob-param select:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-border-strong));
+  background-color: color-mix(in srgb, var(--color-bg-elevated) 92%, var(--color-accent));
+}
+
+.stones-toolbar-row .despob-param select:focus-visible {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.stones-toolbar-row .despob-param select:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.stones-run-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 72%, white);
+  background: linear-gradient(135deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 72%, var(--color-success)));
+  color: var(--color-accent-contrast);
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 9px 20px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.stones-run-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--color-accent) 34%, transparent);
+}
+
+.stones-run-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
+  outline-offset: 2px;
+}
+
+.stones-run-icon {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 9px;
+}
+
+.stones-run-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+  filter: grayscale(0.2);
+}
+
+.stones-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, #ef4444 45%, var(--border));
+  background: color-mix(in srgb, #ef4444 12%, var(--surface));
+  color: #fca5a5;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.stones-clear-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, #ef4444 22%, var(--surface));
+}
+
+.stones-clear-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ── Progress ── */
+.stones-progress-wrap {
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stones-progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.stones-phase-pct { color: var(--color-accent); }
+
+.stones-progress-bar {
+  width: 100%;
+  height: 7px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.stones-progress-fill {
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+.stones-progress-fill.detection { background: var(--color-success); }
+
+.stones-progress-detail {
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stones-status-msg {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* ── Download btn ── */
+.stones-download-tif-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.stones-download-tif-btn:hover:not(:disabled) {
+  border-color: var(--color-success);
+  color: var(--color-success);
+  background: var(--color-success-subtle);
+}
+
+.stones-download-tif-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.stones-spin { display: inline-block; animation: spin 1s linear infinite; }
+
+/* ── GeoTIFF processing modal ── */
+.geotiff-modal-backdrop {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(2, 9, 12, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.geotiff-modal {
+  width: min(430px, 100%);
+  padding: 30px 28px 26px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 0, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 45%),
+    var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.48);
+  text-align: center;
+}
+
+.geotiff-modal h3 {
+  margin: 18px 0 8px;
+  font-size: 18px;
+  letter-spacing: -0.25px;
+}
+
+.geotiff-modal p {
+  margin: 0 auto;
+  max-width: 350px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.geotiff-modal small {
+  display: block;
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.geotiff-spinner {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  border: 4px solid color-mix(in srgb, var(--color-accent) 18%, transparent);
+  border-top-color: var(--color-accent);
+  border-right-color: var(--color-success);
+  border-radius: 50%;
+  animation: geotiff-spin 0.9s linear infinite;
+}
+
+.geotiff-indeterminate {
+  position: relative;
+  height: 5px;
+  margin-top: 22px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-bg-subtle);
+}
+
+.geotiff-indeterminate span {
+  position: absolute;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-success));
+  animation: geotiff-progress 1.35s ease-in-out infinite;
+}
+
+.geotiff-error-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  place-items: center;
+  border: 1px solid var(--color-danger);
+  border-radius: 50%;
+  background: var(--color-danger-subtle);
+  color: var(--color-danger);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.geotiff-modal-close {
+  margin-top: 20px;
+  padding: 9px 24px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.geotiff-modal--confirm h3 {
+  margin-top: 12px;
+}
+
+.geotiff-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.geotiff-modal-actions .geotiff-modal-close {
+  margin-top: 0;
+}
+
+.geotiff-modal-confirm {
+  padding: 9px 20px;
+  border: 1px solid color-mix(in srgb, #ef4444 55%, transparent);
+  border-radius: 8px;
+  background: #ef4444;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.geotiff-modal-confirm:disabled,
+.geotiff-modal-actions .geotiff-modal-close:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@keyframes geotiff-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes geotiff-progress {
+  from { left: -40%; }
+  to { left: 102%; }
+}
+
+/* ── Two-column layout ── */
+.stones-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.stones-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Column header */
+.stones-col-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stones-col-header h4 {
+  margin: 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-dim);
+  flex: 1;
+}
+
+.stones-col-count {
+  font-size: 10px;
+  color: var(--text-dim);
+  font-family: 'Cascadia Code', monospace;
+}
+
+.stones-col-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.stones-col-badge--tiles {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+}
+
+.stones-col-badge--map {
+  background: var(--color-info-subtle);
+  color: var(--color-info);
+  border: 1px solid var(--color-info);
+}
+
+.stones-col-header .stones-download-tif-btn {
+  padding: 5px 9px;
+  font-size: 10px;
+}
+
+.detection-class-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 2px 0;
+  color: var(--text-dim);
+  font-size: 10px;
+}
+
+.detection-class-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.detection-class-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+/* ── Tiles grid (left col) ── */
+.stones-col-tiles {
+  overflow: hidden;
+}
+
+.stones-empty {
+  color: var(--text-dim);
+  font-size: 12px;
+  padding: 10px 0;
+  line-height: 1.6;
+}
+
+.stones-empty--map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 24px;
+}
+
+.stones-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 6px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  padding-right: 2px;
+}
+
+.stones-tile-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 7px;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  display: flex;
+  flex-direction: column;
+}
+
+.stones-tile-card:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 2px 10px var(--color-accent-subtle);
+  transform: translateY(-1px);
+}
+
+.stones-tile-thumb {
+  position: relative;
+  overflow: hidden;
+}
+
+.stones-tile-model {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  max-width: calc(100% - 10px);
+  overflow: hidden;
+  padding: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--model-color) 75%, white);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--model-color) 82%, rgba(0, 0, 0, 0.75));
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.35px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.stones-tile-thumb img {
+  width: 100%;
+  height: 68px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s;
+}
+
+.stones-tile-card:hover .stones-tile-thumb img {
+  transform: scale(1.07);
+}
+
+.stones-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+  color: #fff;
+}
+
+.stones-tile-card:hover .stones-tile-overlay {
+  opacity: 1;
+}
+
+.stones-tile-meta {
+  padding: 4px 5px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.stones-tile-name {
+  font-size: 9px;
+  color: var(--text-dim);
+  font-family: 'Cascadia Code', 'Fira Code', monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.stones-tile-count {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: var(--color-accent-subtle);
+  border-radius: 4px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+
+/* ── Map column (right col) ── */
+.stones-col-map {
+  min-height: 0;
+}
+
+.stones-map-wrap {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.stones-map-wrap .orthophoto-plane {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100% !important;
+  border: none;
+  border-radius: 0;
+}
+
+/* ── Statistics bar ── */
+.stones-stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-accent);
+  border-radius: 0 0 10px 10px;
+  padding: 14px 20px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+
+.stones-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 80px;
+}
+
+.stones-stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.stones-stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.stones-stat-value--total {
+  color: var(--color-accent);
+  font-size: 26px;
+  letter-spacing: -1px;
+}
+
+.stones-stat-value--max { color: var(--color-success); }
+.stones-stat-value--min { color: var(--color-danger); }
+
+.stones-stat-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  text-align: center;
+  white-space: nowrap;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Confidence distribution */
+.stones-stat-item--conf-dist {
+  gap: 6px;
+}
+
+.stones-conf-dist {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.stones-conf-high,
+.stones-conf-mid,
+.stones-conf-low {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.stones-conf-high {
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.stones-conf-mid {
+  background: var(--color-warning-subtle);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning);
+}
+
+.stones-conf-low {
+  background: var(--color-danger-subtle);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+}
+
+/* ── Responsive ── */
+@container (max-width: 760px) {
+  .stones-toolbar-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 480px) {
+  .stones-toolbar {
+    padding: 15px;
+  }
+  .stones-toolbar-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .stones-toolbar-row {
+    grid-template-columns: 1fr;
+  }
+  .stones-run-btn {
+    width: 100%;
+  }
+  .stones-clear-btn {
+    width: 100%;
+  }
+  }
+}
+
+@media (max-width: 900px) {
+  .stones-two-col {
+    grid-template-columns: 1fr;
+  }
+  .stones-col-map {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stones-stats-bar {
+    gap: 8px;
+  }
+  .stones-stat-divider { display: none; }
+  .stones-stat-item { min-width: 60px; }
+}

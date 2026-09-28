@@ -1,0 +1,15 @@
+{
+  "image": "tile_r001_c003_jpg.rf.d09a5bebdfa135888c5d091c6ecdac4a__x00384_y00000.jpg",
+  "ground_truth_count": 1,
+  "false_positives": [
+    {
+      "box": [
+        503.9725036621094,
+        377.7138671875,
+        515.2296752929688,
+        388.2356872558594
+      ],
+      "confidence": 0.15149788558483124
+    }
+  ]
+}

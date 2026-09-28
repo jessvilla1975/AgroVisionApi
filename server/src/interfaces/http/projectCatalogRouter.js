@@ -1,6 +1,11 @@
 import { Router } from 'express';
 
-export function createProjectCatalogRouter(projectCatalog, onProjectSelected = () => {}) {
+export function createProjectCatalogRouter(
+  projectCatalog,
+  onProjectSelected = () => {},
+  onProjectRenamed = () => {},
+  beforeProjectRenamed = async () => {}
+) {
   const router = Router();
 
   router.post('/', (req, res) => {
@@ -18,6 +23,19 @@ export function createProjectCatalogRouter(projectCatalog, onProjectSelected = (
       return res.json(projectCatalog.list());
     } catch {
       return res.status(500).json({ error: 'No se pudieron listar los proyectos' });
+    }
+  });
+
+  router.patch('/:project', async (req, res) => {
+    try {
+      const previous = req.params.project;
+      await beforeProjectRenamed(previous);
+      const project = projectCatalog.rename(previous, req.body?.name);
+      onProjectRenamed(previous, project.name);
+      return res.json({ project: project.name, previous });
+    } catch (error) {
+      const status = error.message === 'Proyecto no encontrado' ? 404 : 400;
+      return res.status(status).json({ error: error.message });
     }
   });
 

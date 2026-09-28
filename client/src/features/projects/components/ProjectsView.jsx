@@ -1,5 +1,5 @@
-import OrthophotoPlane from '../../../components/OrthophotoPlane';
-import OrthophotoUpload from '../../../components/OrthophotoUpload';
+import OrthophotoPlane from '../../../shared/ui/OrthophotoPlane';
+import OrthophotoUpload from './OrthophotoUpload';
 import ProjectSidebar from './ProjectSidebar';
 
 export default function ProjectsView({
@@ -36,17 +36,20 @@ export default function ProjectsView({
           <div className="projects-layout">
             <div className="map-section">
               <h3>Ortomosaico sobre Mapbox</h3>
-              {orthophotoBounds ? (
+              <div className="map-section-stage">
                 <OrthophotoPlane
-                  imageUrl={orthophotoPreviewUrl}
+                  imageUrl={orthophotoBounds ? orthophotoPreviewUrl : null}
                   bounds={orthophotoBounds}
+                  revealFromWorld
                 />
-              ) : (
-                <div className="panel-empty">
-                  Sube un ortomosaico GeoTIFF georreferenciado para visualizarlo.
-                  {overlayError ? ` ${overlayError}` : ''}
-                </div>
-              )}
+                {!orthophotoBounds && (
+                  <p className="map-section-hint">
+                    {uploadProgress !== null
+                      ? 'Subiendo el GeoTIFF. Al georreferenciarlo, el mapa se acercará al lote.'
+                      : overlayError || 'Vista mundial. Sube un GeoTIFF georreferenciado para volar hasta el lote.'}
+                  </p>
+                )}
+              </div>
             </div>
             <div className="preview-section">
               <h3>Insumo de análisis</h3>

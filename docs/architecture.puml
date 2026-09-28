@@ -1,0 +1,343 @@
+@startuml AgroVision_hexagonal_overview
+title AgroVision — Arquitectura hexagonal (visión general)
+
+skinparam backgroundColor #0f1419
+skinparam defaultFontName Inter
+skinparam defaultFontColor #e8eef5
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam ArrowColor #8aa4bf
+skinparam ArrowThickness 1.2
+skinparam packageStyle rectangle
+skinparam packageFontColor #e8eef5
+skinparam packageBorderColor #3d4f63
+skinparam rectangleFontColor #e8eef5
+skinparam noteBackgroundColor #1c2733
+skinparam noteBorderColor #3d4f63
+skinparam noteFontColor #c5d4e3
+skinparam actorBorderColor #8aa4bf
+skinparam actorBackgroundColor #1c2733
+skinparam actorFontColor #e8eef5
+
+skinparam rectangle {
+  BackgroundColor #1c2733
+  BorderColor #3d4f63
+}
+
+actor "Operador agronómico" as User
+rectangle "Cliente React\nfeatures + shared" as Client #1b3a4a
+rectangle "HTTP / WebSocket\n/api  ·  ws://:4000" as Ports #243044
+
+together {
+  rectangle "**Interfaces**\nrouters Express" as Ifaces #1e4d6b
+  rectangle "**Infraestructura**\nFS · PG · Python · Docker · WS" as Infra #3a2f1f
+}
+
+rectangle "**Aplicación**\ncasos de uso" as App #1f4d3a
+rectangle "**Dominio**\nreglas puras, sin I/O" as Domain #163528
+
+cloud "Python YOLO / OpenCV" as Py
+database "PostgreSQL" as Pg
+folder "datasets/ + logs/" as Disk
+node "Docker ODM" as Odm
+
+User --> Client
+Client --> Ports
+Ports --> Ifaces
+Ifaces --> App
+Infra --> App
+App --> Domain
+
+Infra --> Py
+Infra --> Pg
+Infra --> Disk
+Infra --> Odm
+Ifaces ..> Infra : adaptadores de entrega\n(sendFile, multer)
+
+note right of Domain
+  El dominio no importa
+  Express, React, PostgreSQL
+  ni el sistema de archivos.
+end note
+
+note bottom of App
+  Dependencias hacia adentro:
+  interfaces / infraestructura → aplicación → dominio
+end note
+@enduml
+
+@startuml AgroVision_backend_layers
+title AgroVision — Backend: capas y bounded contexts
+
+skinparam backgroundColor #0f1419
+skinparam defaultFontName Inter
+skinparam defaultFontColor #e8eef5
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam ArrowColor #8aa4bf
+skinparam packageFontColor #e8eef5
+skinparam packageBorderColor #3d4f63
+skinparam packageBackgroundColor #1c2733
+skinparam rectangleFontColor #e8eef5
+skinparam componentFontColor #e8eef5
+skinparam componentBackgroundColor #243044
+skinparam componentBorderColor #4a6278
+skinparam noteBackgroundColor #1c2733
+skinparam noteBorderColor #3d4f63
+skinparam noteFontColor #c5d4e3
+
+package "bootstrap (composición)" as Boot #1b2836 {
+  component "index.js" as Index
+  component "loadConfig" as Cfg
+  component "createContainer" as Container
+  component "createApp" as CreateApp
+}
+
+package "interfaces / http" as Http #1e4d6b {
+  component "authRouter" as RAuth
+  component "projectCatalogRouter" as RProj
+  component "projectLifecycleRouter" as RLife
+  component "projectAssetsRouter" as RAssets
+  component "tilingRouter" as RTile
+  component "preprocessRouter" as RPre
+  component "odmRouter" as ROdm
+  component "detectionRouter" as RDet
+  component "detectionCatalogRouter" as RDetCat
+}
+
+package "application (casos de uso)" as Application #1f4d3a {
+  component "AuthenticateUser" as UCAuth
+  component "ProjectCatalog" as UCCat
+  component "ReplaceOrthophoto" as UCOrtho
+  component "DeleteProject" as UCDel
+  component "Split / Ensure tiles" as UCTile
+  component "Start / Cancel preprocess" as UCPre
+  component "Start / Cancel ODM" as UCOdm
+  component "DetectionUseCases" as UCDet
+  component "DetectionModelCatalog" as UCMod
+  component "RecordProcessLog" as UCLog
+}
+
+package "domain (sin I/O)" as Domain #163528 {
+  component "Credentials" as DCred
+  component "ProjectName" as DName
+  component "TileSpec" as DTile
+  component "PreprocessSettings" as DPre
+  component "OdmQuality" as DOdm
+  component "DetectionModelSelection" as DSel
+  component "ProcessLogEntry" as DLog
+}
+
+package "infrastructure (adaptadores)" as Infra #3a2f1f {
+  component "PostgresUserRepository" as IUser
+  component "FileSystemProjectRepository" as IProj
+  component "FileSystemModelRepository" as IMod
+  component "FileSystemProcessLogRepository" as ILog
+  component "DatasetLayout" as ILayout
+  component "PythonRuntime" as IPy
+  component "PythonPreprocessRunner" as IPre
+  component "DetectionProcessRunner" as IDet
+  component "DetectionOverlayExporter" as IExp
+  component "DockerOdmRunner" as IOdm
+  component "SharpOrthomosaicSplitter" as ISplit
+  component "WebSocketEventBus" as IWs
+  component "JobSupervisor" as IJobs
+}
+
+Index --> Cfg
+Index --> Container
+Index --> CreateApp
+CreateApp --> Http
+Container --> Application
+Container --> Infra
+
+RAuth --> UCAuth
+RProj --> UCCat
+RLife --> UCDel
+RAssets --> UCOrtho
+RTile --> UCTile
+RPre --> UCPre
+ROdm --> UCOdm
+RDet --> UCDet
+RDetCat --> UCMod
+
+UCAuth --> DCred
+UCCat --> DName
+UCTile --> DTile
+UCPre --> DPre
+UCOdm --> DOdm
+UCDet --> DSel
+UCLog --> DLog
+
+UCAuth --> IUser
+UCCat --> IProj
+UCMod --> IMod
+UCLog --> ILog
+UCPre --> IPre
+UCDet --> IDet
+UCDet --> IExp
+UCOdm --> IOdm
+UCTile --> ISplit
+UCOrtho --> ISplit
+IPre --> IPy
+IDet --> IPy
+IExp --> IPy
+IPre --> IWs
+IDet --> IWs
+IOdm --> IWs
+IPre --> IJobs
+IDet --> IJobs
+IOdm --> IJobs
+ILayout -[hidden]-> IJobs
+
+note bottom of Domain
+  Nada de esta capa importa frameworks.
+  Los casos de uso orquestan puertos;
+  los adaptadores implementan el I/O.
+end note
+@enduml
+
+@startuml AgroVision_frontend_features
+title AgroVision — Frontend: features, adaptadores y shell
+
+skinparam backgroundColor #0f1419
+skinparam defaultFontName Inter
+skinparam defaultFontColor #e8eef5
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam ArrowColor #8aa4bf
+skinparam packageFontColor #e8eef5
+skinparam packageBorderColor #3d4f63
+skinparam packageBackgroundColor #1c2733
+skinparam componentFontColor #e8eef5
+skinparam componentBackgroundColor #243044
+skinparam componentBorderColor #4a6278
+skinparam noteBackgroundColor #1c2733
+skinparam noteBorderColor #3d4f63
+skinparam noteFontColor #c5d4e3
+skinparam rectangleFontColor #e8eef5
+
+package "app (composición UI)" as AppShell #1b2836 {
+  component "App.jsx" as App
+  component "AppShell" as Shell
+  component "useAuth" as HAuth
+  component "useWorkspaceSession" as HSession
+}
+
+package "features / presentación" as Views #1e4d6b {
+  component "LoginPage" as VLogin
+  component "Dashboard" as VDash
+  component "ProjectsView" as VProj
+  component "PreprocessingView" as VPre
+  component "DetectionView" as VDet
+}
+
+package "features / API (adaptadores HTTP)" as Apis #3a2f1f {
+  component "authApi" as AAuth
+  component "dashboardApi" as ADash
+  component "projectApi" as AProj
+  component "preprocessApi" as APre
+  component "detectionApi" as ADet
+}
+
+package "shared" as Shared #163528 {
+  component "http/client" as Http
+  component "config/api" as Cfg
+  component "realtime/useWebSocket" as Ws
+  component "ui (mapa, lightbox, header)" as Ui
+  component "map/mapboxConfig" as Mapbox
+}
+
+cloud "Servidor AgroVision\nHTTP + WS" as Server
+
+App --> Shell
+App --> HAuth
+App --> HSession
+HAuth --> VLogin
+HSession --> VDash
+HSession --> VProj
+HSession --> VPre
+HSession --> VDet
+
+VLogin --> AAuth
+VDash --> ADash
+VProj --> AProj
+VPre --> APre
+VDet --> ADet
+
+ADash --> AProj
+ADash --> ADet
+AAuth --> Http
+AProj --> Http
+APre --> Http
+ADet --> Http
+Http --> Cfg
+HSession --> AProj
+HSession --> Ws
+Ws --> Cfg
+VProj --> Ui
+VDet --> Ui
+Ui --> Mapbox
+
+Http --> Server
+Ws --> Server
+
+note right of Apis
+  Las pantallas no construyen URLs
+  ni hacen fetch. Solo los adapters
+  de features/*/api hablan con HTTP.
+end note
+@enduml
+
+@startuml AgroVision_runtime_preprocess
+title AgroVision — Flujo de preprocesamiento (HTTP + eventos + logs)
+
+skinparam backgroundColor #0f1419
+skinparam defaultFontName Inter
+skinparam defaultFontColor #e8eef5
+skinparam shadowing false
+skinparam sequenceArrowThickness 1.2
+skinparam ArrowColor #8aa4bf
+skinparam actorBorderColor #8aa4bf
+skinparam actorBackgroundColor #1c2733
+skinparam actorFontColor #e8eef5
+skinparam participantBackgroundColor #1c2733
+skinparam participantBorderColor #4a6278
+skinparam participantFontColor #e8eef5
+skinparam lifeLineBorderColor #4a6278
+skinparam noteBackgroundColor #1c2733
+skinparam noteBorderColor #3d4f63
+skinparam noteFontColor #c5d4e3
+
+actor Operador
+participant "PreprocessPanel" as UI
+participant "preprocessApi" as API
+participant "preprocessRouter" as HTTP
+participant "StartPreprocess" as UC
+participant "PythonPreprocessRunner" as Runner
+participant "PythonRuntime" as Py
+participant "WebSocketEventBus" as Bus
+participant "RecordProcessLog" as Log
+participant "logs/preprocess/" as File
+
+Operador -> UI : Ejecutar preproceso
+UI -> API : startPreprocess(project, settings)
+API -> HTTP : POST /api/projects/:id/preprocess
+HTTP -> UC : execute(project, settings)
+UC -> Runner : start(...)
+Runner -> Py : spawn preprocess.py
+Runner -> Bus : preprocess / progress
+Bus --> UI : estado en tiempo real\n(useWorkspaceSession)
+Runner -> Log : error/fatal (si ocurre)
+Log -> File : persistir (no visible al usuario)
+Py --> Runner : JSON lines
+Runner -> Bus : completed | error | cancelled
+HTTP --> API : { ok } o error de dominio
+API --> UI : mensaje accionable
+
+note over UI, File
+  El operador ve estado y resultado.
+  El detalle técnico queda en disco
+  para revisión de desarrollo.
+end note
+@enduml

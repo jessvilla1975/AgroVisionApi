@@ -1,0 +1,107 @@
+{
+  "trial": {
+    "name": "adam_lr0010",
+    "optimizer": "Adam",
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.001,
+    "cos_lr": false,
+    "mosaic": 1.0,
+    "close_mosaic": 10,
+    "scale": 0.4,
+    "translate": 0.1,
+    "degrees": 0.0,
+    "copy_paste": 0.0,
+    "flipud": 0.5,
+    "fliplr": 0.5
+  },
+  "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\weeds\\segmentation\\tuning\\weeds_seg_v2_optimizers\\runs\\adam_lr0010",
+  "measurements": [
+    {
+      "confidence": 0.15,
+      "mask_precision": 0.23394495412844038,
+      "mask_recall": 0.23665893271461716,
+      "mask_f1": 0.23529411764705882,
+      "mask_map50": 0.10745121865168497,
+      "mask_map50_95": 0.03209044902048051,
+      "box_precision": 0.23394495412844038,
+      "box_recall": 0.23665893271461716,
+      "box_map50": 0.11315020375381994,
+      "box_map50_95": 0.045261698687456026
+    },
+    {
+      "confidence": 0.25,
+      "mask_precision": 0.4566929133858268,
+      "mask_recall": 0.1345707656612529,
+      "mask_f1": 0.20788530465949823,
+      "mask_map50": 0.074461758891013,
+      "mask_map50_95": 0.02323383795673361,
+      "box_precision": 0.4645669291338583,
+      "box_recall": 0.1368909512761021,
+      "box_map50": 0.07977593790272149,
+      "box_map50_95": 0.0322869030754616
+    },
+    {
+      "confidence": 0.35,
+      "mask_precision": 0.4772727272727273,
+      "mask_recall": 0.048723897911832945,
+      "mask_f1": 0.08842105263157894,
+      "mask_map50": 0.03127799227799228,
+      "mask_map50_95": 0.010714328614328614,
+      "box_precision": 0.5227272727272727,
+      "box_recall": 0.05336426914153132,
+      "box_map50": 0.03925324675324675,
+      "box_map50_95": 0.017323222829801775
+    },
+    {
+      "confidence": 0.45,
+      "mask_precision": 0.6842105263157895,
+      "mask_recall": 0.030162412993039442,
+      "mask_f1": 0.057777777777777775,
+      "mask_map50": 0.025859962406015038,
+      "mask_map50_95": 0.008962301587301588,
+      "box_precision": 0.7368421052631579,
+      "box_recall": 0.03248259860788863,
+      "box_map50": 0.02843984962406015,
+      "box_map50_95": 0.013231296992481201
+    },
+    {
+      "confidence": 0.5,
+      "mask_precision": 0.6363636363636364,
+      "mask_recall": 0.016241299303944315,
+      "mask_f1": 0.03167420814479638,
+      "mask_map50": 0.012142857142857143,
+      "mask_map50_95": 0.004045454545454545,
+      "box_precision": 0.7272727272727273,
+      "box_recall": 0.018561484918793503,
+      "box_map50": 0.013571428571428571,
+      "box_map50_95": 0.006887085137085139
+    },
+    {
+      "confidence": 0.55,
+      "mask_precision": 0.5,
+      "mask_recall": 0.004640371229698376,
+      "mask_f1": 0.009195402298850575,
+      "mask_map50": 0.005,
+      "mask_map50_95": 0.0015,
+      "box_precision": 0.75,
+      "box_recall": 0.0069605568445475635,
+      "box_map50": 0.005,
+      "box_map50_95": 0.0035000000000000005
+    }
+  ],
+  "operating_point": {
+    "confidence": 0.15,
+    "mask_precision": 0.23394495412844038,
+    "mask_recall": 0.23665893271461716,
+    "mask_f1": 0.23529411764705882,
+    "mask_map50": 0.10745121865168497,
+    "mask_map50_95": 0.03209044902048051,
+    "box_precision": 0.23394495412844038,
+    "box_recall": 0.23665893271461716,
+    "box_map50": 0.11315020375381994,
+    "box_map50_95": 0.045261698687456026
+  },
+  "target_reached": false
+}

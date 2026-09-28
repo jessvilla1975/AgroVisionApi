@@ -7,11 +7,17 @@ Outputs JSON progress lines to stdout.
 import sys
 import os
 import json
-import glob
 import argparse
 
-import cv2
-import numpy as np
+try:
+    import cv2
+    import numpy as np
+except ImportError as exc:
+    print(json.dumps({
+        "type": "fatal",
+        "error": f"Dependencia Python faltante: {exc}. Instala requirements.txt.",
+    }, ensure_ascii=False), flush=True)
+    sys.exit(1)
 
 try:
     from scipy.stats import boxcox as scipy_boxcox
@@ -360,6 +366,11 @@ def main():
         [f for f in os.listdir(args.input) if f.lower().endswith((".jpg", ".jpeg", ".png", ".tif", ".tiff"))]
     )
     total = len(files)
+    emit({
+        "type": "started",
+        "total": total,
+        "message": f"Encontradas {total} imágenes para preprocesar",
+    })
 
     if total == 0:
         emit({"type": "complete", "count": 0, "errors": 0})
@@ -370,6 +381,14 @@ def main():
         input_path = os.path.join(args.input, fname)
         out_name = os.path.splitext(fname)[0] + f".{out_ext}"
         output_path = os.path.join(args.output, out_name)
+
+        emit({
+            "type": "progress",
+            "current": i + 1,
+            "total": total,
+            "filename": fname,
+            "phase": "processing",
+        })
 
         try:
             img = cv2.imread(input_path, cv2.IMREAD_UNCHANGED)
@@ -386,6 +405,7 @@ def main():
                 "total": total,
                 "filename": out_name,
                 "sizeMB": round(size_mb, 2),
+                "phase": "written",
             })
         except Exception as e:
             errors += 1
@@ -395,4 +415,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        emit({"type": "fatal", "error": f"{type(exc).__name__}: {exc}"})
+        sys.exit(1)

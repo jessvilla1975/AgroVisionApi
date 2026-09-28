@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-09-24T16:27:08",
+  "dataset": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\weeds\\agrovisionapi-weeds-segmentation.v2-malezas-segv.1.1.0.single-class.yolov8\\data.yaml",
+  "base_model": "yolov8s-seg.pt",
+  "target_precision": 0.8,
+  "min_recall": 0.3,
+  "target_reached": false,
+  "winner": {
+    "trial": "sgd_lr010",
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "confidence": 0.15,
+    "mask_precision": 0.2897727272727273,
+    "mask_recall": 0.23665893271461716,
+    "mask_f1": 0.260536398467433,
+    "mask_map50": 0.11005238206322764,
+    "mask_map50_95": 0.028260908043238508,
+    "box_precision": 0.26704545454545453,
+    "box_recall": 0.21809744779582366,
+    "box_map50": 0.0909358882854783,
+    "box_map50_95": 0.03313314319665313,
+    "target_reached": false,
+    "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\weeds\\segmentation\\tuning\\weeds_seg_v2_optimizers\\runs\\sgd_lr010"
+  }
+}

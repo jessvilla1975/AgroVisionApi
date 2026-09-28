@@ -1,0 +1,15 @@
+{
+  "image": "va55_jpg.rf.7eb6dcf65d4d78fd4efc437fc059cef4__x00000_y00000.jpg",
+  "ground_truth_count": 6,
+  "false_positives": [
+    {
+      "box": [
+        448.7727966308594,
+        628.291259765625,
+        468.18499755859375,
+        640.0
+      ],
+      "confidence": 0.16000233590602875
+    }
+  ]
+}

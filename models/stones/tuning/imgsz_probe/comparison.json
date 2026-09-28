@@ -1,0 +1,36 @@
+{
+  "weights": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\tuning\\stones_phase2_controlled\\runs\\resolution_adamw_lr0003_960\\weights\\best.pt",
+  "dataset": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stones\\Agrovisionapi-stones.v5-tiled640.yolov8\\data.yaml",
+  "results": [
+    {
+      "imgsz": 512,
+      "confidence": 0.15,
+      "nms_iou": 0.6,
+      "precision": 0.47175305765870706,
+      "recall": 0.43712898003237993,
+      "f1": 0.453781512605042,
+      "map50": 0.31871288398052133,
+      "map50_95": 0.09706532137545291
+    },
+    {
+      "imgsz": 640,
+      "confidence": 0.15,
+      "nms_iou": 0.6,
+      "precision": 0.5297798820217793,
+      "recall": 0.44846195358877494,
+      "f1": 0.48574107590733373,
+      "map50": 0.3862735984239074,
+      "map50_95": 0.11849913261764447
+    },
+    {
+      "imgsz": 960,
+      "confidence": 0.15,
+      "nms_iou": 0.6,
+      "precision": 0.5715101136326716,
+      "recall": 0.5132218024824609,
+      "f1": 0.5407998903655085,
+      "map50": 0.44833148101753856,
+      "map50_95": 0.13272805050729186
+    }
+  ]
+}

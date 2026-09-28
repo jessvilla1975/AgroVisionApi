@@ -1,4 +1,4 @@
-import ProjectSelector from '../../../components/ProjectSelector';
+import ProjectSelector from './ProjectSelector';
 
 export default function ProjectSidebar({
   open,
