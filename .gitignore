@@ -26,6 +26,8 @@ Thumbs.db
 logs/**/*.log
 
 # Model weights and artifacts
+*.pt
+*.pth
 *.onnx
 *.engine
 *.tflite
