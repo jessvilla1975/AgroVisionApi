@@ -133,6 +133,30 @@
   opacity: 0.58;
 }
 
+.stones-toolbar-row .despob-param input {
+  width: 96px;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 9px;
+  outline: none;
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.stones-toolbar-row .despob-param input:focus-visible {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.stones-toolbar-row .despob-param input:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
 .stones-run-btn {
   display: inline-flex;
   align-items: center;

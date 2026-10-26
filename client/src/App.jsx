@@ -6,6 +6,8 @@ import LoginPage from './features/auth/components/LoginPage';
 import { useAuth } from './features/auth/hooks/useAuth';
 import PreprocessingView from './features/preprocessing/components/PreprocessingView';
 import ProjectsView from './features/projects/components/ProjectsView';
+import CustomTrainingView from './features/customTraining/components/CustomTrainingView';
+import ModelResultsView from './features/modelResults/components/ModelResultsView';
 import { useWorkspaceSession } from './app/useWorkspaceSession';
 import './App.css';
 
@@ -66,6 +68,7 @@ export default function App() {
             preprocessStatus={session.preprocessStatus}
             preprocessMessage={session.preprocessMessage}
             preprocessTiles={session.preprocessTiles}
+            preprocessCacheKey={session.preprocessCacheKey}
             onTilesUpdate={session.setPreprocessTiles}
             onResetPreprocess={session.resetPreprocess}
           />
@@ -81,6 +84,13 @@ export default function App() {
             orthophotoBounds={session.orthophotoBounds}
           />
         )}
+        {session.activeView === 'entrenar_modelo' && (
+          <CustomTrainingView
+            trainingEvent={session.customTrainingEvent}
+            onNavigate={session.setActiveView}
+          />
+        )}
+        {session.activeView === 'resultados_modelos' && <ModelResultsView />}
       </AppShell>
       {session.lightbox && (
         <ImageLightbox

@@ -8,6 +8,10 @@ export class JobSupervisor {
     this.stonesDetectionProcess = null;
     this.despoblacionDetectionProcess = null;
     this.modelDetectionProcess = null;
+    this.customTrainingProcess = null;
+    this.customTrainingStatus = null;
+    this.reviewProcess = null;
+    this.reviewStatus = null;
     this.deletingProjects = new Set();
     this.pendingDeletions = new Map();
     this.combinedModelDetectionCache = new Map();

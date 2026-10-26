@@ -1,0 +1,8 @@
+trial,change,confidence,precision,recall,f1,map50,map50_95,target_reached,run_dir
+baseline,ninguno (ganador actual),0.35,0.8114754098360656,0.6073619631901841,0.6947368421052631,0.5428119438990439,0.2054427874277323,True,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\runs\stones_newv1_sgd_lr003_e130
+cls_08,cls=0.8,0.25,0.6927710843373494,0.7055214723926381,0.6990881458966565,0.6108352780746743,0.2289238031981215,False,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\tuning\stones_newv1_smalltune\runs\cls_08
+mosaic_07,mosaic=0.7,0.55,0.8207547169811321,0.5337423312883436,0.6468401486988847,0.49091308143690193,0.19232734465208862,True,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\tuning\stones_newv1_smalltune\runs\mosaic_07
+scale_03,scale=0.3,0.25,0.7142857142857143,0.6441717791411042,0.6774193548387096,0.565862061263712,0.21907169170036128,False,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\tuning\stones_newv1_smalltune\runs\scale_03
+mixup_005,mixup=0.05,0.45,0.8017241379310345,0.5705521472392638,0.6666666666666667,0.5082056371045043,0.20536986662633727,True,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\tuning\stones_newv1_smalltune\runs\mixup_005
+hsv_mild,HSV h=0.005 s=0.4 v=0.5,0.45,0.8032786885245902,0.6012269938650306,0.6877192982456141,0.523210411274758,0.18880988893694234,True,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\tuning\stones_newv1_smalltune\runs\hsv_mild
+wd_001,weight_decay=0.001,0.25,0.6785714285714286,0.6993865030674846,0.6888217522658611,0.5982217466681979,0.22411475582172988,False,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\tuning\stones_newv1_smalltune\runs\wd_001

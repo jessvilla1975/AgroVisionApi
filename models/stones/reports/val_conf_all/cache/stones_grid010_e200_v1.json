@@ -1,0 +1,56 @@
+{
+  "version": "stones_grid010_e200_v1",
+  "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_grid010_e200_v1",
+  "weights": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_grid010_e200_v1\\weights\\best.pt",
+  "skip_reason": "",
+  "data_yaml": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stones\\Agrovisionapi-stones.v5-tiled640.yolov8\\data.yaml",
+  "dataset": "v5 tiled640",
+  "imgsz": 960,
+  "epochs": "200",
+  "optimizer": "SGD",
+  "lr0": "0.01",
+  "production": false,
+  "measurements": [
+    {
+      "confidence": 0.25,
+      "precision": 0.6395242451967064,
+      "recall": 0.37722611980572046,
+      "f1": 0.47454175152749495,
+      "map50": 0.3022148733902814,
+      "map50_95": 0.09282033728821035
+    },
+    {
+      "confidence": 0.35,
+      "precision": 0.7724770642201835,
+      "recall": 0.2271991365353481,
+      "f1": 0.35112593828190164,
+      "map50": 0.19692257222439458,
+      "map50_95": 0.0638330491101136
+    },
+    {
+      "confidence": 0.45,
+      "precision": 0.8744186046511628,
+      "recall": 0.10145709660010793,
+      "f1": 0.18181818181818182,
+      "map50": 0.09757576500978868,
+      "map50_95": 0.0334160879897135
+    },
+    {
+      "confidence": 0.5,
+      "precision": 0.9074074074074074,
+      "recall": 0.0528872099298435,
+      "f1": 0.09994900560938297,
+      "map50": 0.053068833135549685,
+      "map50_95": 0.018846647381250487
+    }
+  ],
+  "operating_point": {
+    "confidence": 0.25,
+    "precision": 0.6395242451967064,
+    "recall": 0.37722611980572046,
+    "f1": 0.47454175152749495,
+    "map50": 0.3022148733902814,
+    "map50_95": 0.09282033728821035
+  },
+  "target_reached": false
+}

@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import {
   cancelPreprocess,
   listPreprocessed,
+  preprocessedDownloadUrl,
   preprocessedImageUrl,
   startPreprocess
 } from '../api/preprocessApi';
@@ -12,6 +13,7 @@ const PIPELINE_OPTIONS = [
   { value: 'piedras', label: 'Piedras' },
   { value: 'malezas', label: 'Malezas' },
   { value: 'despoblacion', label: 'Despoblación' },
+  { value: 'estres', label: 'Estrés' },
   { value: 'custom', label: 'Personalizado' },
 ];
 
@@ -39,6 +41,38 @@ const DESPOBLACION_DEFAULT_PARAMS = {
   intensity: 100,
   hue: 0,
 };
+
+/** Estrés: resalta el amarillo foliar sin teñir la caña sana. */
+const ESTRES_DEFAULT_PARAMS = {
+  exposure: 0.95,
+  contrast: 25,
+  saturation: 170,
+  intensity: 108,
+  hue: -4,
+};
+
+const ESTRES_EXG_VIEWS = [
+  {
+    id: 'none',
+    label: 'Ninguno',
+    hint: 'Solo el color Vivo. No calcula el ExG.',
+  },
+  {
+    id: 'a',
+    label: 'ExG a',
+    hint: 'Índice en grises. La caña verde queda clara y la hoja con menos verde queda oscura.',
+  },
+  {
+    id: 'b',
+    label: 'ExG b',
+    hint: 'El mismo índice en color. Verde es caña sana, amarillo es estrés intermedio y rosado es la zona con menos verde.',
+  },
+  {
+    id: 'c',
+    label: 'ExG c',
+    hint: 'Realza la hoja seca en amarillo. La caña verde queda oscura, de fondo.',
+  },
+];
 
 function buildDespoblacionSteps() {
   return {
@@ -78,6 +112,7 @@ export default function PreprocessPanel({
   preprocessProgress,
   preprocessStatus,
   preprocessMessage,
+  preprocessCacheKey = 0,
   hideGrid,
   onTilesUpdate,
   onResetPreprocess,
@@ -104,6 +139,9 @@ export default function PreprocessPanel({
     } else if (nextPipeline === 'despoblacion') {
       setParams({ ...DESPOBLACION_DEFAULT_PARAMS });
       setSteps(buildDespoblacionSteps());
+    } else if (nextPipeline === 'estres') {
+      setParams({ ...ESTRES_DEFAULT_PARAMS });
+      setSteps({ ...JSON.parse(JSON.stringify(DEFAULT_STEPS)), exg_view: 'a' });
     } else if (nextPipeline === 'none' || nextPipeline === 'custom') {
       setSteps(JSON.parse(JSON.stringify(DEFAULT_STEPS)));
     }
@@ -147,6 +185,10 @@ export default function PreprocessPanel({
 
   function updateStep(key, value) {
     setSteps(s => ({ ...s, [key]: value }));
+  }
+
+  function setExgView(view) {
+    setSteps(s => ({ ...s, exg_view: view }));
   }
 
   function updateStepObj(key, field, value) {
@@ -276,9 +318,9 @@ export default function PreprocessPanel({
             </button>
             {showPipeline && (
               <div className="section-content">
-                <div className="param-row">
-                  <label>Pipeline de piedras en color (sin LAB L*)</label>
-                </div>
+                <p className="preprocess-preset-hint">
+                  Solo los ajustes básicos: exposición, contraste, saturación, intensidad y matiz.
+                </p>
               </div>
             )}
           </>
@@ -294,6 +336,53 @@ export default function PreprocessPanel({
               <div className="section-content">
                 <p className="preprocess-preset-hint">
                   Solo ajustes basicos de color para entrenamiento Roboflow. Sin Otsu ni umbral binario.
+                </p>
+              </div>
+            )}
+          </>
+        )}
+
+        {pipeline === 'estres' && (
+          <>
+            <button className="section-toggle" onClick={() => setShowPipeline(!showPipeline)}>
+              <span className={`toggle-arrow ${showPipeline ? 'open' : ''}`}>&#9654;</span>
+              Opciones Estrés
+            </button>
+            {showPipeline && (
+              <div className="section-content">
+                <p className="preprocess-preset-hint">
+                  Exposición 95%, contraste 25, saturación 170%, intensidad 108% y matiz −4°.
+                </p>
+                <div className="exg-view-row">
+                  {ESTRES_EXG_VIEWS.map(option => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      className={`exg-view-btn${(steps.exg_view || 'a') === option.id ? ' active' : ''}`}
+                      onClick={() => setExgView(option.id)}
+                      disabled={processing}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="preprocess-preset-hint">
+                  {ESTRES_EXG_VIEWS.find(option => option.id === (steps.exg_view || 'a'))?.hint}
+                </p>
+                <div className="exg-view-row">
+                  <button
+                    type="button"
+                    className={`exg-view-btn${steps.quitar_surcos ? ' active' : ''}`}
+                    onClick={() => updateStep('quitar_surcos', !steps.quitar_surcos)}
+                    disabled={processing}
+                  >
+                    Quitar surcos
+                  </button>
+                </div>
+                <p className="preprocess-preset-hint">
+                  {steps.quitar_surcos
+                    ? 'El suelo entre las hileras queda en negro. La caña verde y la hoja seca de la hilera se mantienen, con la vista de color que elegiste.'
+                    : 'Opcional. Quita el surco que corre entre los cultivos y deja las plantas como están.'}
                 </p>
               </div>
             )}
@@ -435,9 +524,9 @@ export default function PreprocessPanel({
           </div>
           <div className="preprocess-grid">
             {tiles.map(tile => {
-              const src = preprocessedImageUrl(project, tile.name);
+              const src = preprocessedImageUrl(project, tile.name, preprocessCacheKey);
               return (
-                <div key={tile.name} className="pp-card" title={tile.name}>
+                <div key={`${tile.name}-${preprocessCacheKey}`} className="pp-card" title={tile.name}>
                   <div className="pp-thumb" onClick={() => onImageClick?.(src, tile.name)}>
                     <img src={src} alt={tile.name} loading="lazy" />
                     <div className="pp-hover-overlay">
@@ -449,7 +538,7 @@ export default function PreprocessPanel({
                   </div>
                   <div className="pp-info">
                     <span className="pp-size">{tile.sizeMB} MB</span>
-                    <a href={`${src}/download`} className="pp-dl" download onClick={e => e.stopPropagation()} title="Descargar">
+                    <a href={preprocessedDownloadUrl(project, tile.name)} className="pp-dl" download onClick={e => e.stopPropagation()} title="Descargar">
                       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
                         <polyline points="7 10 12 15 17 10"/>

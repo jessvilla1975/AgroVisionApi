@@ -143,6 +143,60 @@ def apply_exg_otsu(image):
     return apply_otsu(apply_exg(image))
 
 
+def _exg_float(image):
+    bgr = _ensure_bgr(image)[:, :, :3]
+    blue, green, red = cv2.split(bgr)
+    red = red.astype(np.float32)
+    green = green.astype(np.float32)
+    blue = blue.astype(np.float32)
+    total = np.clip(red + green + blue, 1e-6, None)
+    return (2 * (green / total)) - (red / total) - (blue / total)
+
+
+def apply_exg_color(image):
+    """ExG en color: verde sano, amarillo intermedio, rosado con poco verde."""
+    bgr = _ensure_bgr(image)[:, :, :3]
+    level = np.clip((_exg_float(bgr) + 0.15) / 1.15, 0, 1)
+    pink = np.array([176, 90, 214], np.float32)
+    yellow = np.array([40, 190, 235], np.float32)
+    green = np.array([42, 150, 48], np.float32)
+    midpoint = 0.42
+    level_3d = level[..., None]
+    low = np.clip(level_3d / midpoint, 0, 1)
+    high = np.clip((level_3d - midpoint) / (1 - midpoint), 0, 1)
+    color = np.where(
+        level_3d < midpoint,
+        (pink * (1 - low)) + (yellow * low),
+        (yellow * (1 - high)) + (green * high),
+    )
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0
+    scale = 0.72 + (0.55 * gray)
+    return np.clip(color * scale[..., None], 0, 255).astype(np.uint8)
+
+
+def apply_exg_yellow(image):
+    """ExG c: realza la hoja seca. El verde sano queda oscuro, de fondo."""
+    bgr = _ensure_bgr(image)[:, :, :3]
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    hue = hsv[:, :, 0].astype(np.float32)
+    saturation = hsv[:, :, 1].astype(np.float32)
+    value = hsv[:, :, 2].astype(np.float32)
+    exg = _exg_float(bgr)
+    # La hoja seca queda naranja o amarilla y con poco ExG. El verde sano no entra.
+    yellow_hue = np.clip(1 - (np.maximum(8 - hue, hue - 32) / 10), 0, 1)
+    not_green = np.clip((0.45 - exg) / 0.25, 0, 1)
+    bright_leaf = np.clip((value - 85) / 90, 0, 1)
+    vivid = np.clip((saturation - 30) / 60, 0, 1)
+    score = yellow_hue * not_green * bright_leaf * vivid
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    texture = 0.55 + (0.45 * (gray / 255.0))
+    background = np.array([42, 48, 38], np.float32) * texture[..., None]
+    highlight = np.array([20, 215, 255], np.float32) * (0.75 + (0.4 * (value / 255.0)))[..., None]
+    strength = score[..., None]
+    color = (background * (1 - strength)) + (highlight * strength)
+    return np.clip(color, 0, 255).astype(np.uint8)
+
+
 def apply_gli(image):
     """Green Leaf Index = (2G - R - B) / (2G + R + B), mapeado a 0-255.
 
@@ -232,6 +286,102 @@ def apply_brightness_delta(image, delta=0):
     return np.clip(img, 0, 255).astype(np.uint8)
 
 
+def _nodata_mask(bgr):
+    """Recorte gris del mosaico: no es suelo ni cultivo."""
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    return (hsv[:, :, 1] < 18) & (gray > 145) & (gray < 235)
+
+
+def _rotation_matrix(shape, angle):
+    height, width = shape
+    center = (width / 2.0, height / 2.0)
+    matrix = cv2.getRotationMatrix2D(center, angle, 1.0)
+    cosine, sine = abs(matrix[0, 0]), abs(matrix[0, 1])
+    bound_w = int(round(height * sine + width * cosine))
+    bound_h = int(round(height * cosine + width * sine))
+    matrix[0, 2] += bound_w / 2.0 - center[0]
+    matrix[1, 2] += bound_h / 2.0 - center[1]
+    return matrix, bound_w, bound_h
+
+
+def _row_angle(green):
+    small = cv2.resize(green, (160, 160), interpolation=cv2.INTER_AREA)
+    best_angle, best_var = 0.0, -1.0
+    for angle in range(0, 180, 2):
+        matrix = cv2.getRotationMatrix2D((80, 80), float(angle), 1.0)
+        rotated = cv2.warpAffine(small, matrix, (160, 160), flags=cv2.INTER_LINEAR, borderValue=0)
+        variance = float(rotated[24:136, 24:136].mean(axis=1).var())
+        if variance > best_var:
+            best_angle, best_var = float(angle), variance
+    return best_angle, best_var
+
+
+def quitar_surcos_mask(image):
+    """Máscara del suelo que corre entre hileras.
+
+    La hilera se arma con el verde y se cierra a lo largo del surco, así la
+    hoja seca que está en la caña no se confunde con el suelo.
+    """
+    bgr = _ensure_bgr(image)[:, :, :3]
+    height, width = bgr.shape[:2]
+    exg = _exg_float(bgr)
+    green = np.clip((exg - 0.015) / 0.22, 0, 1).astype(np.float32)
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    hue = hsv[:, :, 0].astype(np.float32)
+    sat = hsv[:, :, 1].astype(np.float32)
+    val = hsv[:, :, 2].astype(np.float32)
+    yellow = ((hue >= 8) & (hue <= 42) & (sat >= 45) & (val >= 70)).astype(np.float32)
+    empty = _nodata_mask(bgr)
+    green[empty] = 0
+
+    angle, variance = _row_angle(green)
+    matrix, bound_w, bound_h = _rotation_matrix(green.shape, angle)
+    rotated = cv2.warpAffine(green, matrix, (bound_w, bound_h), flags=cv2.INTER_LINEAR, borderValue=0)
+    cover = cv2.warpAffine((~empty).astype(np.float32), matrix, (bound_w, bound_h), flags=cv2.INTER_LINEAR, borderValue=0)
+    along = max(41, (min(bound_w, bound_h) // 6) | 1)
+    band = cv2.GaussianBlur(cv2.blur(rotated, (along, 1)), (1, 5), 0)
+    profile = (band * cover).sum(axis=1) / np.clip(cover.sum(axis=1), 1.0, None)
+    profile = cv2.GaussianBlur(profile.reshape(-1, 1), (1, 11), 0).ravel()
+    valid = cover.sum(axis=1) > (bound_w * 0.25)
+    if int(valid.sum()) < 10 or variance < 0.0004:
+        return np.zeros((height, width), np.uint8)
+
+    hi = float(np.percentile(profile[valid], 72))
+    lo = float(np.percentile(profile[valid], 28))
+    if hi - lo < 0.035:
+        return np.zeros((height, width), np.uint8)
+
+    crop_rows = profile >= (lo + 0.42 * (hi - lo))
+    crop = np.repeat(crop_rows[:, None], bound_w, axis=1).astype(np.uint8) * 255
+    span = min(height, width)
+    dilate_h = max(7, (span // 45) | 1)
+    crop = cv2.dilate(crop, cv2.getStructuringElement(cv2.MORPH_RECT, (1, dilate_h)))
+    crop[cover < 0.45] = 0
+    inverse = cv2.invertAffineTransform(matrix)
+    crop_back = cv2.warpAffine(crop, inverse, (width, height), flags=cv2.INTER_NEAREST, borderValue=0)
+
+    near_h = max(11, (span // 30) | 1)
+    near = cv2.dilate(crop_back, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (1, near_h)))
+    on_row = (near > 0)
+    protect = ((green > 0.28) | (yellow > 0.5)) & on_row
+    furrow = (crop_back == 0) & (~empty) & (~protect)
+    furrow = cv2.morphologyEx(
+        furrow.astype(np.uint8) * 255,
+        cv2.MORPH_OPEN,
+        cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)),
+    )
+    return furrow
+
+
+def _pintar_surcos(image, mask):
+    if mask is None or not np.any(mask):
+        return _ensure_bgr(image)
+    out = _ensure_bgr(image).copy()
+    out[mask > 0] = 0
+    return out
+
+
 # --------------- Pipeline orchestration ---------------
 
 def _apply_pipeline(img, pipeline, steps):
@@ -239,14 +389,24 @@ def _apply_pipeline(img, pipeline, steps):
         return steps.get(key, default) if isinstance(steps, dict) else default
 
     if pipeline == "piedras":
-        img = apply_bilateral(img, d=9, sigma_color=75, sigma_space=75)
-        img = apply_normalize_01(img)
-        # En piedras se mantiene salida en color; no convertir a LAB L* ni Otsu.
-        img = _ensure_bgr(img)
-        return img
+        # Solo los ajustes básicos (exposición, contraste, saturación, intensidad, matiz).
+        return _ensure_bgr(img)
 
     if pipeline == "malezas":
         return _ensure_bgr(img)
+
+    if pipeline == "estres":
+        surcos = quitar_surcos_mask(img) if get("quitar_surcos") else None
+        view = get("exg_view") or "a"
+        if view == "none":
+            out = _ensure_bgr(img)
+        elif view == "b":
+            out = apply_exg_color(img)
+        elif view == "c":
+            out = apply_exg_yellow(img)
+        else:
+            out = _ensure_bgr(apply_exg(img))
+        return _pintar_surcos(out, surcos)
 
     if pipeline == "despoblacion":
         # Indice GLI (Green Leaf Index) + Otsu, igual que la metodologia validada

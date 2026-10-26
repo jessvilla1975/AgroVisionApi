@@ -21,8 +21,13 @@ export function cancelPreprocess(project) {
   return sendJson(`/projects/${encodeURIComponent(project)}/preprocess/cancel`, 'POST');
 }
 
-export function preprocessedImageUrl(project, filename) {
-  return apiUrl(`/projects/${encodeURIComponent(project)}/preprocessed/${encodeURIComponent(filename)}`);
+export function preprocessedImageUrl(project, filename, cacheKey = 0) {
+  const base = apiUrl(`/projects/${encodeURIComponent(project)}/preprocessed/${encodeURIComponent(filename)}`);
+  return `${base}?t=${encodeURIComponent(cacheKey)}`;
+}
+
+export function preprocessedDownloadUrl(project, filename) {
+  return apiUrl(`/projects/${encodeURIComponent(project)}/preprocessed/${encodeURIComponent(filename)}/download`);
 }
 
 export function polygonImageUrl(project, filename) {

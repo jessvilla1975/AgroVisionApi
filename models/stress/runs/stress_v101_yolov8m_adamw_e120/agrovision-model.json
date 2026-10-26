@@ -1,0 +1,13 @@
+{
+  "model": "stress",
+  "task": "detection",
+  "version": "stress_v101_yolov8m_adamw_e120",
+  "dataset": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stress\\agrovisionapi-sickplants 2.v1-stressv1.0.1.yolov8\\data.yaml",
+  "base_model": "yolov8m.pt",
+  "epochs": 120,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "imgsz": 512,
+  "hsv_h": 0.0,
+  "installed_at": "2026-10-21T20:27:12"
+}

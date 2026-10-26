@@ -1,9 +1,9 @@
 import PolygonsPanel from './PolygonsPanel';
 import PreprocessPanel from './PreprocessPanel';
-import { preprocessedImageUrl } from '../api/preprocessApi';
+import { preprocessedDownloadUrl, preprocessedImageUrl } from '../api/preprocessApi';
 import ProjectSidebar from '../../projects/components/ProjectSidebar';
 
-function ProcessedTiles({ project, tiles, onImageClick }) {
+function ProcessedTiles({ project, tiles, cacheKey, onImageClick }) {
   if (!tiles.length) {
     return (
       <div className="panel-empty preprocess-col-empty">
@@ -24,18 +24,18 @@ function ProcessedTiles({ project, tiles, onImageClick }) {
       </div>
       <div className="preprocess-grid">
         {tiles.map((tile) => {
-          const source = preprocessedImageUrl(project, tile.name);
+          const source = preprocessedImageUrl(project, tile.name, cacheKey);
           return (
-            <div key={tile.name} className="pp-card" title={tile.name}>
+            <div key={`${tile.name}-${cacheKey}`} className="pp-card" title={tile.name}>
               <button className="pp-thumb" onClick={() => onImageClick(source, tile.name)}>
-                <img src={source} alt={tile.name} loading="lazy" />
+                <img src={source} alt={tile.name} />
                 <span className="pp-hover-overlay">
                   <span className="pp-hover-name">{tile.name}</span>
                 </span>
               </button>
               <div className="pp-info">
                 <span className="pp-size">{tile.sizeMB} MB</span>
-                <a href={`${source}/download`} className="pp-dl" download title="Descargar">
+                <a href={preprocessedDownloadUrl(project, tile.name)} className="pp-dl" download title="Descargar">
                   ↓
                 </a>
               </div>
@@ -59,6 +59,7 @@ export default function PreprocessingView({
   preprocessStatus,
   preprocessMessage,
   preprocessTiles,
+  preprocessCacheKey,
   onTilesUpdate,
   onResetPreprocess,
 }) {
@@ -97,6 +98,7 @@ export default function PreprocessingView({
                 preprocessProgress={preprocessProgress}
                 preprocessStatus={preprocessStatus}
                 preprocessMessage={preprocessMessage}
+                preprocessCacheKey={preprocessCacheKey}
                 hideGrid
                 onTilesUpdate={onTilesUpdate}
                 onResetPreprocess={onResetPreprocess}
@@ -111,6 +113,7 @@ export default function PreprocessingView({
               <ProcessedTiles
                 project={project}
                 tiles={preprocessTiles}
+                cacheKey={preprocessCacheKey}
                 onImageClick={onImageClick}
               />
             </div>

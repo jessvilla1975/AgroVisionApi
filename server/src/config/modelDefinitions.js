@@ -11,7 +11,8 @@ export function createModelDefinitions(projectRoot) {
           directModels: {
             best: path.join(projectRoot, 'models', 'stones', 'best.pt')
           }
-        }
+        },
+        segmentation: path.join(projectRoot, 'models', 'stones', 'segmentation', 'runs')
       }
     },
     weeds: {
@@ -28,6 +29,14 @@ export function createModelDefinitions(projectRoot) {
       tasks: {
         detection: path.join(projectRoot, 'models', 'stress', 'runs'),
         segmentation: path.join(projectRoot, 'models', 'stress', 'segmentation', 'runs')
+      }
+    },
+    custom: {
+      label: 'Personalizados',
+      color: '#a78bfa',
+      tasks: {
+        detection: path.join(projectRoot, 'models', 'custom', 'runs'),
+        segmentation: path.join(projectRoot, 'models', 'custom', 'segmentation', 'runs')
       }
     }
   };

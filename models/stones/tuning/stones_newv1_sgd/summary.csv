@@ -1,0 +1,4 @@
+trial,optimizer,lr0,confidence,precision,recall,f1,map50,map50_95,target_reached,run_dir
+sgd_lr003,SGD,0.003,0.35,0.8114754098360656,0.6073619631901841,0.6947368421052631,0.5428119438990439,0.2054427874277323,True,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\tuning\stones_newv1_sgd\runs\sgd_lr003
+sgd_lr006,SGD,0.006,0.45,0.839622641509434,0.5460122699386503,0.6617100371747212,0.49356711709479506,0.18465949018088057,True,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\tuning\stones_newv1_sgd\runs\sgd_lr006
+sgd_lr010,SGD,0.01,0.15,0.6831587884298719,0.6503067484662577,0.6663280873746104,0.6018791320294075,0.23116951843546985,False,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\tuning\stones_newv1_sgd\runs\sgd_lr010

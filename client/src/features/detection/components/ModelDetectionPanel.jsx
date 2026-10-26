@@ -18,10 +18,19 @@ import {
 import './StonesDetectionPanel.css';
 
 const EMPTY_RESULT = { total_tiles: 0, total_detections: 0, detections: [], runs: [] };
+const PREFERRED_STONES_VERSION = 'stones_newv11_adamw_lr0010_e60';
 const TASK_LABELS = {
   detection: 'Detección de objetos',
   segmentation: 'Segmentación'
 };
+
+function preferredVersion(model, taskId) {
+  const list = model?.tasks?.[taskId] || [];
+  if (model?.id === 'stones' && list.includes(PREFERRED_STONES_VERSION)) {
+    return PREFERRED_STONES_VERSION;
+  }
+  return list[0] || '';
+}
 
 export default function ModelDetectionPanel({
   project,
@@ -33,6 +42,7 @@ export default function ModelDetectionPanel({
   const [modelId, setModelId] = useState('');
   const [task, setTask] = useState('');
   const [version, setVersion] = useState('');
+  const [conf, setConf] = useState(0.45);
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState({ current: 0, total: 0 });
   const [status, setStatus] = useState('');
@@ -59,13 +69,14 @@ export default function ModelDetectionPanel({
     getDetectionModels()
       .then(({ models: availableModels = [] }) => {
         setModels(availableModels);
-        const firstModel = availableModels.find((item) => item.available);
+        const firstModel = availableModels.find((item) => item.id === 'stones' && item.available)
+          || availableModels.find((item) => item.available);
         if (!firstModel) return;
         const firstTask = Object.keys(firstModel.tasks)
           .find((taskId) => firstModel.tasks[taskId]?.length);
         setModelId(firstModel.id);
         setTask(firstTask || '');
-        setVersion(firstTask ? firstModel.tasks[firstTask][0] : '');
+        setVersion(firstTask ? preferredVersion(firstModel, firstTask) : '');
       })
       .catch(() => setStatus('No se pudo cargar el catálogo de modelos.'));
   }, []);
@@ -174,12 +185,12 @@ export default function ModelDetectionPanel({
       .find((taskId) => nextModel.tasks[taskId]?.length) || '';
     setModelId(nextModelId);
     setTask(nextTask);
-    setVersion(nextTask ? nextModel.tasks[nextTask][0] : '');
+    setVersion(nextTask ? preferredVersion(nextModel, nextTask) : '');
   }
 
   function selectTask(nextTask) {
     setTask(nextTask);
-    setVersion(selectedModel?.tasks?.[nextTask]?.[0] || '');
+    setVersion(preferredVersion(selectedModel, nextTask));
   }
 
   async function runDetection() {
@@ -188,7 +199,8 @@ export default function ModelDetectionPanel({
     setProgress({ current: 0, total: 0 });
     setStatus('Preparando el ortomosaico para detección...');
     try {
-      await startDetection(project, { model: modelId, task, version });
+      const confidence = Math.min(0.99, Math.max(0.01, Number(conf) || 0.45));
+      await startDetection(project, { model: modelId, task, version, conf: confidence });
     } catch (error) {
       setRunning(false);
       setStatus(`Error: ${error.message}`);
@@ -282,6 +294,19 @@ export default function ModelDetectionPanel({
               disabled={running}
               onChange={setVersion}
               options={versions.map((item) => ({ value: item, label: item }))}
+            />
+          </label>
+          <label className="despob-param">
+            <span>Confianza</span>
+            <input
+              aria-label="Umbral de confianza"
+              type="number"
+              min="0.01"
+              max="0.99"
+              step="0.05"
+              value={conf}
+              disabled={running}
+              onChange={(event) => setConf(event.target.value)}
             />
           </label>
           <button

@@ -39,6 +39,26 @@
   border-color: var(--primary);
 }
 
+.preprocess-quality-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.preprocess-quality-check input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 15px;
+  height: 15px;
+}
+
+.preprocess-quality-check span {
+  font-weight: 600;
+}
+
 .preprocess-actions {
   display: flex;
   gap: 8px;
@@ -156,6 +176,33 @@
   font-size: 11px;
   line-height: 1.45;
   color: var(--color-text-muted);
+}
+
+.exg-view-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exg-view-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.exg-view-btn.active {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.exg-view-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 /* Collapsible sections */

@@ -1,0 +1,16 @@
+{
+  "model": "stones",
+  "task": "detection",
+  "version": "stones_newv11_adamw_lr0010_e160",
+  "dataset": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stones\\stonesV2.v2-stones_new_v1.1.0.yolov8\\data.yaml",
+  "base_model": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_newv11_adamw_lr0010_e60\\weights\\best.pt",
+  "epochs": 160,
+  "patience": 0,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "lrf": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.001,
+  "cos_lr": true,
+  "installed_at": "2026-09-29T09:30:48"
+}

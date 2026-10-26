@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-09-29T01:54:46",
+  "dataset": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stones\\stonesV2.v1-stones_new_v1.0.0.yolov8\\data.yaml",
+  "base_model": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_newv1_e160\\weights\\best.pt",
+  "target_precision": 0.8,
+  "min_recall": 0.5,
+  "target_reached": true,
+  "winner": {
+    "trial": "sgd_lr003",
+    "optimizer": "SGD",
+    "lr0": 0.003,
+    "confidence": 0.35,
+    "precision": 0.8114754098360656,
+    "recall": 0.6073619631901841,
+    "f1": 0.6947368421052631,
+    "map50": 0.5428119438990439,
+    "map50_95": 0.2054427874277323,
+    "target_reached": true,
+    "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\tuning\\stones_newv1_sgd\\runs\\sgd_lr003"
+  }
+}

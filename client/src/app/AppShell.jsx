@@ -4,7 +4,9 @@ const VIEWS = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'proyectos', label: 'Proyectos' },
   { id: 'preprocesamiento', label: 'Preprocesamiento' },
-  { id: 'deteccion_modelo', label: 'Detección' }
+  { id: 'deteccion_modelo', label: 'Detección' },
+  { id: 'entrenar_modelo', label: 'Entrenar modelo' },
+  { id: 'resultados_modelos', label: 'Resultados de modelos' }
 ];
 
 export default function AppShell({ connected, username, activeView, onNavigate, children }) {

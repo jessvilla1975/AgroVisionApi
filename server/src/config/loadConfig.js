@@ -1,4 +1,12 @@
+import fs from 'fs';
+import os from 'os';
 import path from 'path';
+
+function resolveTrainingPython(explicit, detectionPython) {
+  if (explicit) return explicit;
+  const gpuEnv = path.join(os.homedir(), 'miniconda3', 'envs', 'weeds-gpu', 'python.exe');
+  return fs.existsSync(gpuEnv) ? gpuEnv : detectionPython;
+}
 
 export function loadConfig({ serverDir, projectRoot }) {
   const {
@@ -9,6 +17,7 @@ export function loadConfig({ serverDir, projectRoot }) {
     DB_PASSWORD = 'agrovision_pass',
     PORT = '4000',
     DETECTION_PYTHON = 'python',
+    TRAINING_PYTHON,
     ODM_DOCKER_IMAGE = 'agrovision-local:v1.0.0',
     DATASETS_PATH
   } = process.env;
@@ -20,10 +29,13 @@ export function loadConfig({ serverDir, projectRoot }) {
     datasetsPath: DATASETS_PATH ? path.resolve(DATASETS_PATH) : path.resolve('../datasets'),
     logsPath: path.join(projectRoot, 'logs'),
     detectionPython: DETECTION_PYTHON,
+    trainingPython: resolveTrainingPython(TRAINING_PYTHON, DETECTION_PYTHON),
     odmDockerImage: ODM_DOCKER_IMAGE,
     stonesModelPath: path.join(serverDir, 'models', 'stones', 'best.pt'),
     scripts: {
       preprocess: path.join(serverDir, 'preprocess.py'),
+      customTrain: path.join(serverDir, 'custom_train.py'),
+      reviewPredictions: path.join(serverDir, 'review_predictions.py'),
       detectStones: path.join(serverDir, 'detect_stones.py'),
       detectDespoblacion: path.join(serverDir, 'detect_despoblacion.py'),
       makeOverlayTif: path.join(serverDir, 'make_overlay_tif.py'),

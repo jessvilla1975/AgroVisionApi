@@ -18,13 +18,18 @@ export function useWorkspaceSession() {
   const [preprocessStatus, setPreprocessStatus] = useState('idle');
   const [preprocessMessage, setPreprocessMessage] = useState('');
   const [preprocessTiles, setPreprocessTiles] = useState([]);
+  const [preprocessCacheKey, setPreprocessCacheKey] = useState(0);
   const [activeView, setActiveView] = useState('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [orthophotoBounds, setOrthophotoBounds] = useState(null);
   const [overlayError, setOverlayError] = useState('');
+  const [customTrainingEvent, setCustomTrainingEvent] = useState(null);
 
   const handleWsMessage = useCallback((data) => {
     switch (data.type) {
+      case 'custom_training':
+        setCustomTrainingEvent(data);
+        break;
       case 'polygon_created':
       case 'polygons_complete':
         setPolygonsRefresh((n) => n + 1);
@@ -32,6 +37,11 @@ export function useWorkspaceSession() {
       case 'preprocess':
         setPreprocessStatus(data.status);
         setPreprocessMessage(data.message || '');
+        if (data.status === 'starting') {
+          setPreprocessCacheKey((value) => value + 1);
+          setPreprocessTiles([]);
+          setLightbox(null);
+        }
         if (data.status === 'completed') setPreprocessRefresh((n) => n + 1);
         break;
       case 'preprocess_progress':
@@ -127,12 +137,14 @@ export function useWorkspaceSession() {
     preprocessMessage,
     preprocessTiles,
     setPreprocessTiles,
+    preprocessCacheKey,
     activeView,
     setActiveView,
     sidebarOpen,
     setSidebarOpen,
     orthophotoBounds,
     overlayError,
+    customTrainingEvent,
     handleProjectSelect,
     handleOrthophotoUpload,
     orthophotoPreviewUrl: project ? orthophotoPreviewUrl(project, polygonsRefresh) : null,
@@ -140,6 +152,8 @@ export function useWorkspaceSession() {
       setPreprocessStatus('idle');
       setPreprocessMessage('');
       setPreprocessProgress({});
+      setPreprocessTiles([]);
+      setLightbox(null);
     }
   };
 }

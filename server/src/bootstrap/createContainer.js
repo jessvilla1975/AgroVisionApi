@@ -38,12 +38,33 @@ import { ProjectLifecycle } from '../infrastructure/project/ProjectLifecycle.js'
 import { FileSystemProjectRepository } from '../infrastructure/project/FileSystemProjectRepository.js';
 import { PythonRuntime } from '../infrastructure/python/PythonRuntime.js';
 import { SharpOrthomosaicSplitter } from '../infrastructure/tiling/SharpOrthomosaicSplitter.js';
+import { FileSystemModelResults } from '../infrastructure/modelResults/FileSystemModelResults.js';
+import { ModelReviewService } from '../infrastructure/modelResults/ModelReviewService.js';
+import {
+  CancelModelReview,
+  GetModelReview,
+  GetModelRunDetail,
+  ListModelResults,
+  StartModelReview
+} from '../application/modelResults/ModelResultsUseCases.js';
+import { CustomTrainingService } from '../infrastructure/customTraining/CustomTrainingService.js';
+import {
+  BrowseTrainingFolder,
+  CancelCustomTraining,
+  DismissCustomTraining,
+  GetCustomTrainingOptions,
+  GetCustomTrainingStatus,
+  InspectTrainingDataset,
+  StartCustomTraining
+} from '../application/customTraining/CustomTrainingUseCases.js';
 
 export function createContainer(config) {
   const pool = new pg.Pool(config.database);
   const userRepository = new PostgresUserRepository(pool);
   const authenticateUser = new AuthenticateUser(userRepository);
-  const modelRepository = new FileSystemModelRepository(createModelDefinitions(config.projectRoot));
+  const modelDefinitions = createModelDefinitions(config.projectRoot);
+  const modelRepository = new FileSystemModelRepository(modelDefinitions);
+  const modelResults = new FileSystemModelResults(modelDefinitions);
   const projectRepository = new FileSystemProjectRepository(config.datasetsPath);
   const processLogRepository = new FileSystemProcessLogRepository(config.logsPath);
   const recordProcessLog = new RecordProcessLog(processLogRepository);
@@ -69,8 +90,40 @@ export function createContainer(config) {
   });
   const overlayExporter = new DetectionOverlayExporter({ layout, config, pythonRuntime, store });
   const replaceOrthophoto = new ReplaceOrthophoto({ layout, splitter, eventBus, config });
+  const trainingRuntime = new PythonRuntime(config.trainingPython);
+  const customTraining = new CustomTrainingService({
+    config,
+    jobs,
+    eventBus,
+    trainingRuntime,
+    recordProcessLog,
+    modelDefinitions
+  });
+  const modelReview = new ModelReviewService({
+    config,
+    jobs,
+    eventBus,
+    trainingRuntime,
+    modelResults,
+    recordProcessLog
+  });
+  customTraining.reviewRunner = modelReview;
 
   return {
+    customTraining,
+    modelResults,
+    listModelResults: new ListModelResults(modelResults),
+    getModelRunDetail: new GetModelRunDetail(modelResults),
+    getModelReview: new GetModelReview(modelReview),
+    startModelReview: new StartModelReview(modelReview),
+    cancelModelReview: new CancelModelReview(modelReview),
+    browseTrainingFolder: new BrowseTrainingFolder(customTraining),
+    inspectTrainingDataset: new InspectTrainingDataset(customTraining),
+    getCustomTrainingStatus: new GetCustomTrainingStatus(customTraining),
+    getCustomTrainingOptions: new GetCustomTrainingOptions(customTraining),
+    startCustomTraining: new StartCustomTraining(customTraining),
+    cancelCustomTraining: new CancelCustomTraining(customTraining),
+    dismissCustomTraining: new DismissCustomTraining(customTraining),
     config,
     pool,
     userRepository,

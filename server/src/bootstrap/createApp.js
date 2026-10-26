@@ -12,6 +12,8 @@ import { createProjectAssetsRouter } from '../interfaces/http/projectAssetsRoute
 import { createProjectCatalogRouter } from '../interfaces/http/projectCatalogRouter.js';
 import { createProjectLifecycleRouter } from '../interfaces/http/projectLifecycleRouter.js';
 import { createTilingRouter } from '../interfaces/http/tilingRouter.js';
+import { createModelResultsRouter } from '../interfaces/http/modelResultsRouter.js';
+import { createCustomTrainingRouter } from '../interfaces/http/customTrainingRouter.js';
 import { createUploaders } from '../infrastructure/http/createUploaders.js';
 
 export function createApp(container) {
@@ -71,6 +73,23 @@ export function createApp(container) {
     startPreprocess: container.startPreprocess,
     cancelPreprocess: container.cancelPreprocess,
     preprocessRunner: container.preprocessRunner
+  }));
+  app.use('/api/model-results', createModelResultsRouter({
+    repository: container.modelResults,
+    listModelResults: container.listModelResults,
+    getModelRunDetail: container.getModelRunDetail,
+    getModelReview: container.getModelReview,
+    startModelReview: container.startModelReview,
+    cancelModelReview: container.cancelModelReview
+  }));
+  app.use('/api/entrenamiento', createCustomTrainingRouter({
+    browseTrainingFolder: container.browseTrainingFolder,
+    inspectTrainingDataset: container.inspectTrainingDataset,
+    getCustomTrainingStatus: container.getCustomTrainingStatus,
+    getCustomTrainingOptions: container.getCustomTrainingOptions,
+    startCustomTraining: container.startCustomTraining,
+    cancelCustomTraining: container.cancelCustomTraining,
+    dismissCustomTraining: container.dismissCustomTraining
   }));
   app.use('/api/projects', createOdmStartRouter({ startOdmProcess: container.startOdmProcess }));
   app.use('/api/projects', createDetectionRouter({
