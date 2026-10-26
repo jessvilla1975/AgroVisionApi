@@ -425,10 +425,7 @@ export default function CustomTrainingView({ trainingEvent, onNavigate }) {
         <div>
           <p className="ct-kicker">Estudio de entrenamiento</p>
           <h2>Entrenar modelo</h2>
-          <p>
-            Elige la carpeta que te entrega Roboflow (con <code>data.yaml</code>), ajusta épocas, optimizador y si es caja o
-            segmentación, y mira en vivo cómo aprende el modelo.
-          </p>
+         
         </div>
         <button type="button" className="ct-btn ct-btn--ghost" onClick={() => onNavigate('resultados_modelos')}>
           <span className="material-icons">insights</span>
@@ -551,12 +548,7 @@ export default function CustomTrainingView({ trainingEvent, onNavigate }) {
                 <input id="ct-name" value={form.runName} disabled={running} onChange={(event) => patch({ runName: event.target.value })} />
               </Field>
             </div>
-            {gpus.length <= 1 && (
-              <p className="ct-device-note">
-                En este equipo {gpus[0]?.name ? `la única GPU es la 0 (${gpus[0].name})` : 'GPU 0 es la primera (y normalmente la única) tarjeta NVIDIA'}.
-                GPU 1 solo aparece si hay una segunda gráfica. Déjalo en GPU 0.
-              </p>
-            )}
+            
             <button type="button" className="ct-link" onClick={() => setAdvanced((value) => !value)}>
               {advanced ? 'Ocultar avanzado' : 'Mostrar hiperparámetros'}
             </button>

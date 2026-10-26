@@ -1,0 +1,6 @@
+path: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/stress/pruebas
+train: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/stress/pruebas/train/images
+val: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/stress/pruebas/valid/images
+test: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/stress/pruebas/test/images
+nc: 1
+names: ['stress']

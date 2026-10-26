@@ -1,0 +1,6 @@
+path: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/stress/agrovisionapi-sickplants 2.v3-stressv1.0.5.yolov8
+train: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/stress/agrovisionapi-sickplants 2.v3-stressv1.0.5.yolov8/train/images
+val: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/stress/agrovisionapi-sickplants 2.v3-stressv1.0.5.yolov8/valid/images
+test: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/stress/agrovisionapi-sickplants 2.v3-stressv1.0.5.yolov8/test/images
+nc: 1
+names: ['stress']
