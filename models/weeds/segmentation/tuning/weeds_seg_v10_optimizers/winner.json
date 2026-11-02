@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-10-19T16:51:55",
+  "dataset": "C:\\proyectos\\AgroVisionApi\\pruebas modelos\\weeds\\agrovisionapi-weeds-segmentation v2.v1i.yolov8\\data.yaml",
+  "base_model": "yolov8s-seg.pt",
+  "target_precision": 0.8,
+  "min_recall": 0.3,
+  "target_reached": false,
+  "winner": {
+    "trial": "adamw_lr0007",
+    "optimizer": "AdamW",
+    "lr0": 0.0007,
+    "confidence": 0.35,
+    "mask_precision": 0.48,
+    "mask_recall": 0.34285714285714286,
+    "mask_f1": 0.39999999999999997,
+    "mask_map50": 0.25181818181818183,
+    "mask_map50_95": 0.12276482683982684,
+    "box_precision": 0.44,
+    "box_recall": 0.3142857142857143,
+    "box_map50": 0.23431818181818181,
+    "box_map50_95": 0.13189419191919194,
+    "target_reached": false,
+    "run_dir": "C:\\proyectos\\AgroVisionApi\\models\\weeds\\segmentation\\tuning\\weeds_seg_v10_optimizers\\runs\\adamw_lr0007"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "weeds",
+  "task": "segmentation",
+  "version": "weeds-seg-test-50-data",
+  "dataset": "C:\\proyectos\\AgroVisionApi\\pruebas modelos\\weeds\\agrovisionapi-weeds-segmentation v2.v1i.yolov8\\data.yaml",
+  "base_model": "yolov8s-seg.pt",
+  "epochs": 200,
+  "patience": 0,
+  "optimizer": "AdamW",
+  "lr0": 0.0007,
+  "lrf": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.001,
+  "cos_lr": true,
+  "installed_at": "2026-10-19T17:27:59"
+}

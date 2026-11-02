@@ -1,0 +1,16 @@
+{
+  "model": "weeds",
+  "task": "segmentation",
+  "version": "weeds_seg_v7",
+  "dataset": "C:\\proyectos\\AgroVisionApi\\pruebas modelos\\weeds\\agrovisionapi-weeds-segmentation.v5-malezas-segv.1.1.2.yolov8\\data.yaml",
+  "base_model": "yolov8s-seg.pt",
+  "epochs": 120,
+  "patience": 0,
+  "optimizer": "Adam",
+  "lr0": 0.0007,
+  "lrf": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "cos_lr": true,
+  "installed_at": "2026-09-28T16:55:03"
+}

@@ -120,6 +120,7 @@ def train(args: argparse.Namespace, model: str, version: str, destination: Path)
         degrees=args.degrees,
         flipud=args.flipud,
         fliplr=args.fliplr,
+        copy_paste=args.copy_paste,
     )
 
     best = destination / "weights" / "best.pt"
@@ -185,6 +186,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--degrees", type=float, default=0.0)
     parser.add_argument("--flipud", type=float, default=0.0)
     parser.add_argument("--fliplr", type=float, default=0.5)
+    parser.add_argument("--copy-paste", type=float, default=0.0)
     parser.add_argument(
         "--install-existing",
         metavar="RUN_DIR",
