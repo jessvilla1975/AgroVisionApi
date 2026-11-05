@@ -76,27 +76,27 @@ El entrenamiento parte de los pesos de YOLOv8m y corre 120 épocas completas. La
 
 La configuración de v125 es esta.
 
-| Parámetro | Valor | Motivo |
-|---|---:|---|
-| Tamaño de imagen | 640 | A 512 píxeles la hoja amarilla pequeña se perdía. 640 conserva ese detalle en el recorte del dron. |
-| Batch | 4 | Es el lote que cabe en la GPU con imágenes de 640. |
-| Optimizador | AdamW | Corrige los pesos con un paso estable al afinar un modelo ya preentrenado. |
-| lr0 | 0.001 | Paso inicial moderado. Un valor más alto mueve demasiado una clase definida por el color. |
-| lrf | 0.01 | Al final el paso baja al 1% del inicial. |
-| Cosine LR y warmup | activos, 3 épocas | El paso sube suave al inicio y baja en curva. Evita un arranque brusco y un corte seco al final. |
-| Weight decay | 0.0005 | Penaliza pesos extremos para que el modelo no memorice los 199 recortes. |
-| Mosaic | 1.0 | Durante casi todo el entrenamiento junta cuatro recortes. La mata aparece a distintas escalas y posiciones. |
-| Cerrar mosaic | 10 | Las últimas 10 épocas usan la foto completa, sin el collage. Ahí se afinan las cajas y bajan los falsos positivos. |
-| Scale | 0.2 | Zoom corto. Con 0.5 las cajas quedaban flojas. Con 0.3 el modelo se ponía preciso y dejaba de ver plantas. 0.2 sostiene el recall. |
-| HSV H | 0 | El entrenamiento no cambia el tono. Si se rota el color, el amarillo del estrés deja de ser una señal fija. |
-| HSV S | 0.5 | Varía un poco la saturación, como entre una toma lavada y una toma viva. No llega al 0.7 de defecto, que apagaba el síntoma. |
-| HSV V | 0.4 | Varía el brillo para sol, sombra y exposición del dron. |
-| Erasing | 0 | Un borrado aleatorio puede quitar justo el parche amarillo, que a veces es la única evidencia de la caja. |
-| Flip vertical y horizontal | 0.5 | En una foto a nadir no hay arriba ni abajo. Voltear no cambia lo que es una mata. |
-| Rotación | 0° | La hilera ya tiene una orientación. No se agregó giro extra. |
-| Traslación | 0.1 | Desplaza hasta un 10% para que la planta no salga siempre al centro. |
-| Semilla | 42 | Misma semilla y mismos datos permiten repetir el entrenamiento. |
-| Workers | 0 | En Windows, más de un proceso de carga cuelga o duplica el entrenamiento. |
+| Parámetro                  | Valor             | Motivo                                                                                                                              |
+| -------------------------- | ----------------: | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Tamaño de imagen           | 640               | A 512 píxeles la hoja amarilla pequeña se perdía. 640 conserva ese detalle en el recorte del dron.                                  |
+| Batch                      | 4                 | Es el lote que cabe en la GPU con imágenes de 640.                                                                                  |
+| Optimizador                | AdamW             | Corrige los pesos con un paso estable al afinar un modelo ya preentrenado.                                                          |
+| lr0                        | 0.001             | Paso inicial moderado. Un valor más alto mueve demasiado una clase definida por el color.                                           |
+| lrf                        | 0.01              | Al final el paso baja al 1% del inicial.                                                                                            |
+| Cosine LR y warmup         | activos, 3 épocas | El paso sube suave al inicio y baja en curva. Evita un arranque brusco y un corte seco al final.                                    |
+| Weight decay               | 0.0005            | Penaliza pesos extremos para que el modelo no memorice los 199 recortes.                                                            |
+| Mosaic                     | 1.0               | Durante casi todo el entrenamiento junta cuatro recortes. La mata aparece a distintas escalas y posiciones.                         |
+| Cerrar mosaic              | 10                | Las últimas 10 épocas usan la foto completa, sin el collage. Ahí se afinan las cajas y bajan los falsos positivos.                  |
+| Scale                      | 0.25              | Zoom corto. Con 0.5 las cajas quedaban flojas. Con 0.3 el modelo se ponía preciso y dejaba de ver plantas. 0.25 sostiene el recall. |
+| HSV H                      | 0                 | El entrenamiento no cambia el tono. Si se rota el color, el amarillo del estrés deja de ser una señal fija.                         |
+| HSV S                      | 0.5               | Varía un poco la saturación, como entre una toma lavada y una toma viva. No llega al 0.7 de defecto, que apagaba el síntoma.        |
+| HSV V                      | 0.4               | Varía el brillo para sol, sombra y exposición del dron.                                                                             |
+| Erasing                    | 0                 | Un borrado aleatorio puede quitar justo el parche amarillo, que a veces es la única evidencia de la caja.                           |
+| Flip vertical y horizontal | 0.5               | En una foto a nadir no hay arriba ni abajo. Voltear no cambia lo que es una mata.                                                   |
+| Rotación                   | 0°                | La hilera ya tiene una orientación. No se agregó giro extra.                                                                        |
+| Traslación                 | 0.1               | Desplaza hasta un 10% para que la planta no salga siempre al centro.                                                                |
+| Semilla                    | 42                | Misma semilla y mismos datos permiten repetir el entrenamiento.                                                                     |
+| Workers                    | 0                 | En Windows, más de un proceso de carga cuelga o duplica el entrenamiento.                                                           |
 
 Esos valores salieron de comparar corridas sobre el mismo `pruebas`. Subir el color y borrar parches hacía caer el recall. Bajar el zoom a 0.2 y pasar a 640 recuperó plantas vistas, y también falsos positivos. Cerrar el mosaico solo en las últimas épocas, manteniendo el zoom en 0.2 y el tono fijo, es el punto en el que precisión y recall suben juntos. La época 27 de esta corrida es ese punto. De la época 50 en adelante el modelo se vuelve más exigente: en la 120 la precisión baja a 0.689, el recall a 0.619 y el mAP50 a 0.750. Por eso no se entrega el peso de la última época.
 

@@ -1,0 +1,6 @@
+path: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/weeds/weedsSmall_v3
+train: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/weeds/weedsSmall_v3/train/images
+val: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/weeds/weedsSmall_v3/valid/images
+test: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/weeds/weedsSmall_v3/test/images
+nc: 1
+names: ['weedsSmall']

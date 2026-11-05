@@ -1,0 +1,28 @@
+{
+  "model": "weeds",
+  "task": "detection",
+  "version": "weeds_detect_m_weedsSmall_v4_20261105_0224",
+  "sourceProject": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\weeds\\weedsSmall_v2",
+  "labels": "dataset Roboflow",
+  "dataset": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\weeds\\runs\\.staging\\weeds_detect_m_weedsSmall_v4_20261105_0224.yaml",
+  "base_model": "yolov8m.pt",
+  "epochs": 120,
+  "imgsz": 640,
+  "optimizer": "AdamW",
+  "train_images": 345,
+  "valid_images": 25,
+  "test_images": 25,
+  "metrics": {
+    "precision": 0.6854,
+    "recall": 0.6087,
+    "mAP50": 0.6511,
+    "mAP50_95": 0.3132
+  },
+  "test_metrics": {
+    "precision": 0.6104,
+    "recall": 0.6234,
+    "mAP50": 0.6349,
+    "mAP50_95": 0.2969
+  },
+  "installed_at": "2026-11-05T02:51:51.801613+00:00"
+}

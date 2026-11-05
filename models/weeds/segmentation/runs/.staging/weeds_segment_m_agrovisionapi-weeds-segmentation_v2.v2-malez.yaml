@@ -1,0 +1,6 @@
+path: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/weeds/agrovisionapi-weeds-segmentation v2.v2-malezasseg_v1.0.0.yolov8
+train: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/weeds/agrovisionapi-weeds-segmentation v2.v2-malezasseg_v1.0.0.yolov8/train/images
+val: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/weeds/agrovisionapi-weeds-segmentation v2.v2-malezasseg_v1.0.0.yolov8/valid/images
+test: C:/Users/User/Desktop/Archivos/orto/AgrovisionApi/pruebas modelos/weeds/agrovisionapi-weeds-segmentation v2.v2-malezasseg_v1.0.0.yolov8/test/images
+nc: 1
+names: ['weeds']

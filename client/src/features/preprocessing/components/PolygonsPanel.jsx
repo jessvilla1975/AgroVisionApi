@@ -3,6 +3,8 @@ import { listPolygons, polygonImageUrl, splitPolygons } from '../api/preprocessA
 import './PolygonsPanel.css';
 
 const TILE_SIZES = [
+  { value: 256, label: '256×256' },
+  { value: 384, label: '384×384' },
   { value: 512, label: '512×512' },
   { value: 640, label: '640×640' },
   { value: 1024, label: '1024×1024' },
