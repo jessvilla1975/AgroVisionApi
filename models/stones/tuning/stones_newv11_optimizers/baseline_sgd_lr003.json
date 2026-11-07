@@ -9,7 +9,7 @@
     "cos_lr": true,
     "train": false
   },
-  "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_newv11_sgd_lr003_e130",
+  "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_v1.1.1",
   "measurements": [
     {
       "confidence": 0.15,

@@ -8,6 +8,7 @@ import PreprocessingView from './features/preprocessing/components/Preprocessing
 import ProjectsView from './features/projects/components/ProjectsView';
 import CustomTrainingView from './features/customTraining/components/CustomTrainingView';
 import ModelResultsView from './features/modelResults/components/ModelResultsView';
+import TrainingProgressView from './features/modelResults/components/TrainingProgressView';
 import { useWorkspaceSession } from './app/useWorkspaceSession';
 import './App.css';
 
@@ -91,6 +92,7 @@ export default function App() {
           />
         )}
         {session.activeView === 'resultados_modelos' && <ModelResultsView />}
+        {session.activeView === 'evolucion_modelos' && <TrainingProgressView />}
       </AppShell>
       {session.lightbox && (
         <ImageLightbox

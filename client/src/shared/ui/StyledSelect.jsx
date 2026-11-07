@@ -72,7 +72,7 @@ export default function StyledSelect({
       <button
         type="button"
         ref={buttonRef}
-        className="styled-select-trigger"
+        className={`styled-select-trigger${selected?.className ? ` ${selected.className}` : ''}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={ariaLabel}
@@ -99,7 +99,7 @@ export default function StyledSelect({
                 role="option"
                 aria-selected={option.value === value}
                 disabled={option.disabled}
-                className={option.value === value ? 'selected' : ''}
+                className={[option.className, option.value === value ? 'selected' : ''].filter(Boolean).join(' ')}
                 onClick={() => {
                   if (option.disabled) return;
                   onChange(option.value);

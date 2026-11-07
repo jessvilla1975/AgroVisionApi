@@ -1,0 +1,16 @@
+{
+  "model": "stones",
+  "task": "detection",
+  "version": "stones_v1.3.9",
+  "dataset": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stones\\stonesMulticlases.v12-stonesbig_v.1.1.9.yolov8\\data.yaml",
+  "base_model": "yolov8m.pt",
+  "epochs": 120,
+  "patience": 0,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "lrf": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.001,
+  "cos_lr": true,
+  "installed_at": "2026-10-12T22:12:14"
+}

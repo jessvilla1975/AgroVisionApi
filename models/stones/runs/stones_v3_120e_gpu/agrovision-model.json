@@ -1,7 +1,0 @@
-{
-  "model": "stones",
-  "task": "detection",
-  "version": "stones_v3_120e_gpu",
-  "source_run": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stones\\training_runs\\stones_v3_120e_gpu",
-  "installed_at": "2026-09-20T17:51:57"
-}

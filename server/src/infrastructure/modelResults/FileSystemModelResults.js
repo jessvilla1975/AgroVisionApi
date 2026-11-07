@@ -4,6 +4,29 @@ import { parseResultsCsv, parseSimpleYaml, summarizeRun } from '../../domain/mod
 import { parseReviewCsv, summarizeReview } from '../../domain/modelResults/ReviewSummary.js';
 
 const VIEWABLE = /\.(png|jpe?g|html|csv)$/i;
+const HYPERPARAMETERS = [
+  'imgsz', 'batch', 'epochs', 'patience', 'optimizer',
+  'lr0', 'lrf', 'momentum', 'weight_decay', 'warmup_epochs', 'cos_lr',
+  'mosaic', 'close_mosaic', 'scale', 'translate', 'degrees',
+  'hsv_h', 'hsv_s', 'hsv_v', 'fliplr', 'flipud', 'erasing'
+];
+const TEXT_HYPERPARAMETERS = new Set(['optimizer', 'cos_lr']);
+
+function hyperparameterValue(key, raw) {
+  if (raw === undefined || raw === null || String(raw).trim() === '') return undefined;
+  if (TEXT_HYPERPARAMETERS.has(key)) return String(raw);
+  const numeric = Number(raw);
+  return Number.isFinite(numeric) ? numeric : String(raw);
+}
+
+function hyperparametersOf(args) {
+  const values = {};
+  for (const key of HYPERPARAMETERS) {
+    const value = hyperparameterValue(key, args[key]);
+    if (value !== undefined) values[key] = value;
+  }
+  return values;
+}
 const PLOT_ORDER = [
   'results.png',
   'confusion_matrix_normalized.png',
@@ -81,6 +104,7 @@ export class FileSystemModelResults {
       baseModel: meta?.base_model || (args.model ? path.basename(args.model) : null),
       imgsz: Number(args.imgsz) || null,
       optimizer: args.optimizer || null,
+      hyperparameters: hyperparametersOf(args),
       sourceProject: meta?.sourceProject || null,
       official: meta?.metrics || null,
       trainImages: meta?.train_images ?? null,

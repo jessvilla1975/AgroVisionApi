@@ -1,4 +1,4 @@
 trial,imgsz,batch,trained,confidence,precision,recall,f1,map50,map50_95,target_reached,run_dir
-baseline_512,512,16,False,0.35,0.8114754098360656,0.6073619631901841,0.6947368421052631,0.5428119438990439,0.2054427874277323,True,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\runs\stones_newv1_sgd_lr003_e130
+baseline_512,512,16,False,0.35,0.8114754098360656,0.6073619631901841,0.6947368421052631,0.5428119438990439,0.2054427874277323,True,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\runs\stones_v1.1.0
 imgsz_640,640,8,True,0.5,0.8235294117647058,0.5153374233128835,0.6339622641509434,0.47080793881749694,0.18625810930651093,True,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\tuning\stones_newv1_imgsz\runs\imgsz_640
 imgsz_960,960,8,True,0.15,0.6811721720369077,0.6993865030674846,0.6901591826247476,0.6284922261345028,0.2463838186875465,False,C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\tuning\stones_newv1_imgsz\runs\imgsz_960

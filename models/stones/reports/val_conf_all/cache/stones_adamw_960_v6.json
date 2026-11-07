@@ -1,7 +1,7 @@
 {
   "version": "stones_adamw_960_v6",
-  "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_adamw_960_v6",
-  "weights": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_adamw_960_v6\\weights\\best.pt",
+  "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_v1.0.6",
+  "weights": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_v1.0.6\\weights\\best.pt",
   "skip_reason": "",
   "data_yaml": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stones\\Agrovisionapi-stones.v6-hardneg.yolov8\\data.yaml",
   "dataset": "v6 hardneg",

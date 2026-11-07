@@ -12,7 +12,7 @@
     "hsv_v": 0.4,
     "weight_decay": 0.0005
   },
-  "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_newv1_sgd_lr003_e130",
+  "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_v1.1.0",
   "measurements": [
     {
       "confidence": 0.15,

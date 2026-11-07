@@ -1,0 +1,270 @@
+.evo-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.evo-screen > * {
+  flex-shrink: 0;
+}
+
+.evo-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.evo-header h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  color: var(--color-text-primary);
+}
+
+.evo-muted,
+.evo-summary {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  max-width: 720px;
+}
+
+.evo-summary {
+  color: var(--color-text-secondary);
+}
+
+.evo-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.evo-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.evo-controls select,
+.evo-controls input {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.evo-controls input {
+  width: 72px;
+}
+
+.evo-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.evo-charts .evo-block-head {
+  align-items: flex-start;
+}
+
+.evo-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.evo-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.evo-block-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.evo-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.evo-download:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-subtle);
+  color: var(--color-text-primary);
+}
+
+.evo-download:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.evo-metrics {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.evo-metrics button {
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.evo-metrics button.active {
+  border-color: var(--evo-swatch, var(--color-accent));
+  background: var(--color-accent-subtle);
+  color: var(--evo-swatch, var(--color-text-primary));
+}
+
+.evo-error {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--color-danger-subtle, rgba(248, 113, 113, 0.14));
+  color: var(--color-danger, #f87171);
+  font-size: 13px;
+}
+
+.evo-chart {
+  margin: 0;
+  padding: 12px 12px 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg-surface);
+}
+
+.evo-chart figcaption {
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.evo-chart svg {
+  width: 100%;
+  height: auto;
+}
+
+.evo-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.evo-axis {
+  fill: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.evo-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.evo-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 2px;
+}
+
+.evo-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg-surface);
+}
+
+.evo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: var(--color-text-primary);
+}
+
+.evo-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 10px 12px 6px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.evo-table th,
+.evo-table td {
+  padding: 8px 10px;
+  border-top: 1px solid var(--color-border);
+  text-align: right;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.evo-table thead th {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  background: var(--color-bg-subtle);
+}
+
+.evo-table th:first-child,
+.evo-table td:first-child {
+  text-align: left;
+}
+
+.evo-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--color-bg-surface);
+  font-weight: 600;
+}
+
+.evo-changed {
+  background: var(--color-accent-subtle);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.evo-up,
+.evo-down {
+  display: block;
+  font-size: 11px;
+}
+
+.evo-up {
+  color: var(--color-success);
+}
+
+.evo-down {
+  color: var(--color-danger, #f87171);
+}

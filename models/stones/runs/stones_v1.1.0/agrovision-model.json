@@ -1,0 +1,36 @@
+{
+  "model": "stones",
+  "task": "detection",
+  "version": "stones_v1.1.0",
+  "dataset": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stones\\stonesV2.v1-stones_new_v1.0.0.yolov8\\data.yaml",
+  "base_model": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_v1.0.9\\weights\\best.pt",
+  "source_run": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\tuning\\stones_newv1_sgd\\runs\\sgd_lr003",
+  "epochs": 130,
+  "patience": 0,
+  "imgsz": 512,
+  "batch": 16,
+  "optimizer": "SGD",
+  "lr0": 0.003,
+  "lrf": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "cos_lr": true,
+  "recommended_conf": 0.35,
+  "validation": {
+    "confidence": 0.35,
+    "precision": 0.8115,
+    "recall": 0.6074,
+    "f1": 0.6947,
+    "map50": 0.5428,
+    "map50_95": 0.2054
+  },
+  "test": {
+    "confidence": 0.35,
+    "precision": 0.7042,
+    "recall": 0.6024,
+    "f1": 0.6494,
+    "map50": 0.5366,
+    "map50_95": 0.2235
+  },
+  "installed_at": "2026-09-29T05:26:30"
+}

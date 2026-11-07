@@ -1,7 +1,7 @@
 {
   "version": "stones_grid010_e200_v1",
-  "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_grid010_e200_v1",
-  "weights": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_grid010_e200_v1\\weights\\best.pt",
+  "run_dir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_v1.0.7",
+  "weights": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_v1.0.7\\weights\\best.pt",
   "skip_reason": "",
   "data_yaml": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stones\\Agrovisionapi-stones.v5-tiled640.yolov8\\data.yaml",
   "dataset": "v5 tiled640",

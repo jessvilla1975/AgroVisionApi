@@ -15,7 +15,7 @@ DATASET = Path(
     r"C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\pruebas modelos\stress\agrovisionapi-sickplants3.v1-stressv1.0.9.yolov8"
 )
 WEIGHTS = Path(
-    r"C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stress\runs\stress_v109_yolov8m_adamw_e120\weights\best.pt"
+    r"C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stress\runs\stress_v1.0.9\weights\best.pt"
 )
 OUTPUT = WEIGHTS.parents[1] / "revision_etiquetas"
 MATCH_IOU = 0.5

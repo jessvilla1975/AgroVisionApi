@@ -1,6 +1,6 @@
 task: detect
 mode: train
-model: C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\runs\stones_newv1_e160\weights\best.pt
+model: C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\runs\stones_v1.0.9\weights\best.pt
 data: C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\pruebas modelos\stones\stonesV2.v1-stones_new_v1.0.0.yolov8\data.yaml
 epochs: 130
 time: null

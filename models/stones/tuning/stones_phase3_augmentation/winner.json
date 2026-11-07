@@ -1,7 +1,7 @@
 {
   "created_at": "2026-09-26T04:21:30",
   "dataset": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\pruebas modelos\\stones\\Agrovisionapi-stones.v5-tiled640.yolov8\\data.yaml",
-  "base_model": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_grid010\\weights\\best.pt",
+  "base_model": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\stones\\runs\\stones_v1.0.3\\weights\\best.pt",
   "target_precision": 0.8,
   "min_recall": 0.4,
   "test_used": false,

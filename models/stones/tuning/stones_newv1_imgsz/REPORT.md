@@ -19,4 +19,4 @@
 - imgsz: 512
 - Precisión: 81.15%
 - Recall: 60.74%
-- Pesos: `C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\runs\stones_newv1_sgd_lr003_e130`
+- Pesos: `C:\Users\User\Desktop\Archivos\orto\AgrovisionApi\models\stones\runs\stones_v1.1.0`

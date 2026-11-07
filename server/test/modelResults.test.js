@@ -45,7 +45,7 @@ test('FileSystemModelResults lista entrenamientos y no sale de la carpeta', (t) 
   fs.mkdirSync(path.join(runDir, 'weights'), { recursive: true });
   fs.writeFileSync(path.join(runDir, 'results.csv'), CSV);
   fs.writeFileSync(path.join(runDir, 'results.png'), 'png');
-  fs.writeFileSync(path.join(runDir, 'args.yaml'), 'model: yolov8m.pt\nepochs: 120\nimgsz: 512\n');
+  fs.writeFileSync(path.join(runDir, 'args.yaml'), 'model: yolov8m.pt\nepochs: 120\nimgsz: 512\nmosaic: 0.5\nclose_mosaic: 10\n');
   fs.writeFileSync(path.join(runDir, 'weights', 'best.pt'), 'pt');
   fs.mkdirSync(path.join(runDir, 'revision_etiquetas', 'imagenes'), { recursive: true });
   fs.writeFileSync(
@@ -62,6 +62,9 @@ test('FileSystemModelResults lista entrenamientos y no sale de la carpeta', (t) 
   assert.equal(runs.length, 1);
   assert.equal(runs[0].best.mAP50, 0.8);
   assert.equal(runs[0].plannedEpochs, 120);
+  assert.equal(runs[0].hyperparameters.imgsz, 512);
+  assert.equal(runs[0].hyperparameters.mosaic, 0.5);
+  assert.equal(runs[0].hyperparameters.close_mosaic, 10);
   assert.deepEqual(runs[0].plots, ['results.png']);
   assert.ok(results.detail('stress', 'detection', 'stress_v1').series);
   assert.equal(runs[0].review.exists, true);

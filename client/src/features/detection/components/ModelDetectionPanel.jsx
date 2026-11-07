@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import OrthophotoPlane from '../../../shared/ui/OrthophotoPlane';
 import StyledSelect from '../../../shared/ui/StyledSelect';
+import { listModelResults } from '../../modelResults/api/modelResultsApi';
 import {
   clearDetectionResults,
   detectionCombinedTileUrl,
@@ -18,18 +19,25 @@ import {
 import './StonesDetectionPanel.css';
 
 const EMPTY_RESULT = { total_tiles: 0, total_detections: 0, detections: [], runs: [] };
-const PREFERRED_STONES_VERSION = 'stones_newv11_adamw_lr0010_e60';
 const TASK_LABELS = {
   detection: 'Detección de objetos',
   segmentation: 'Segmentación'
 };
 
-function preferredVersion(model, taskId) {
-  const list = model?.tasks?.[taskId] || [];
-  if (model?.id === 'stones' && list.includes(PREFERRED_STONES_VERSION)) {
-    return PREFERRED_STONES_VERSION;
-  }
-  return list[0] || '';
+function rankedVersions(runs, modelId, taskId, catalog) {
+  const allowed = new Set(catalog);
+  const ranked = (runs || [])
+    .filter((run) => (
+      run.category === modelId
+      && (run.task === taskId || run.taskKey === taskId)
+      && allowed.has(run.name)
+      && typeof run.best?.mAP50 === 'number'
+    ))
+    .sort((a, b) => b.best.mAP50 - a.best.mAP50 || a.name.localeCompare(b.name))
+    .slice(0, 3)
+    .map((run) => ({ name: run.name, score: run.best.mAP50 }));
+  if (ranked.length) return ranked;
+  return [];
 }
 
 export default function ModelDetectionPanel({
@@ -39,6 +47,7 @@ export default function ModelDetectionPanel({
   orthophotoBounds
 }) {
   const [models, setModels] = useState([]);
+  const [metricRuns, setMetricRuns] = useState([]);
   const [modelId, setModelId] = useState('');
   const [task, setTask] = useState('');
   const [version, setVersion] = useState('');
@@ -57,6 +66,10 @@ export default function ModelDetectionPanel({
   const selectedModel = models.find((item) => item.id === modelId);
   const tasks = selectedModel?.tasks || {};
   const versions = tasks[task] || [];
+  const ranked = useMemo(
+    () => rankedVersions(metricRuns, modelId, task, versions),
+    [metricRuns, modelId, task, versions]
+  );
 
   function loadResult() {
     if (!project) return;
@@ -76,10 +89,17 @@ export default function ModelDetectionPanel({
           .find((taskId) => firstModel.tasks[taskId]?.length);
         setModelId(firstModel.id);
         setTask(firstTask || '');
-        setVersion(firstTask ? preferredVersion(firstModel, firstTask) : '');
       })
       .catch(() => setStatus('No se pudo cargar el catálogo de modelos.'));
+    listModelResults()
+      .then((data) => setMetricRuns(data.runs || []))
+      .catch(() => setMetricRuns([]));
   }, []);
+
+  useEffect(() => {
+    if (!ranked.length) return;
+    if (!ranked.some((item) => item.name === version)) setVersion(ranked[0].name);
+  }, [ranked, version]);
 
   useEffect(() => {
     loadResult();
@@ -185,12 +205,12 @@ export default function ModelDetectionPanel({
       .find((taskId) => nextModel.tasks[taskId]?.length) || '';
     setModelId(nextModelId);
     setTask(nextTask);
-    setVersion(nextTask ? preferredVersion(nextModel, nextTask) : '');
+    setVersion('');
   }
 
   function selectTask(nextTask) {
     setTask(nextTask);
-    setVersion(preferredVersion(selectedModel, nextTask));
+    setVersion('');
   }
 
   async function runDetection() {
@@ -293,7 +313,11 @@ export default function ModelDetectionPanel({
               value={version}
               disabled={running}
               onChange={setVersion}
-              options={versions.map((item) => ({ value: item, label: item }))}
+              options={ranked.map((item, index) => ({
+                value: item.name,
+                label: index === 0 ? `${item.name} · mejor` : item.name,
+                className: index === 0 ? 'best' : ''
+              }))}
             />
           </label>
           <label className="despob-param">

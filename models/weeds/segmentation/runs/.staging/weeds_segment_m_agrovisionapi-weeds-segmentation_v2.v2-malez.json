@@ -28,7 +28,7 @@
   "cosLr": true,
   "seed": 42,
   "workers": 0,
-  "runName": "weeds_segment_m_agrovisionapi-weeds-segmentation_v2.v2-malez",
+  "runName": "weeds_v1.0.1",
   "dataYaml": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\weeds\\segmentation\\runs\\.staging\\weeds_segment_m_agrovisionapi-weeds-segmentation_v2.v2-malez.yaml",
   "runsDir": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\models\\weeds\\segmentation\\runs",
   "baseModel": "C:\\Users\\User\\Desktop\\Archivos\\orto\\AgrovisionApi\\yolov8m-seg.pt",

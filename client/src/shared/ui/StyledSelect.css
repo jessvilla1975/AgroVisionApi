@@ -98,6 +98,27 @@
   color: var(--color-accent-contrast);
 }
 
+.styled-select-menu button.best,
+.styled-select-trigger.best {
+  color: var(--color-warning);
+}
+
+.styled-select-menu button.best {
+  background: var(--color-warning-subtle);
+  box-shadow: inset 3px 0 0 var(--color-warning);
+}
+
+.styled-select-menu button.best.selected,
+.styled-select-trigger.best {
+  background: var(--color-warning);
+  color: var(--color-on-warning);
+  border-color: var(--color-warning);
+}
+
+.styled-select-trigger.best svg {
+  color: var(--color-on-warning);
+}
+
 .styled-select-menu button:disabled {
   color: var(--color-text-muted);
   cursor: not-allowed;
