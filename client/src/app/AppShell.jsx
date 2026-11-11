@@ -10,7 +10,7 @@ const VIEWS = [
   { id: 'evolucion_modelos', label: 'Evolución de modelos' }
 ];
 
-export default function AppShell({ connected, username, activeView, onNavigate, children }) {
+export default function AppShell({ connected, username, activeView, onNavigate, onLogout, children }) {
   return (
     <div className="app">
       <Header connected={connected} />
@@ -32,6 +32,9 @@ export default function AppShell({ connected, username, activeView, onNavigate, 
               </button>
             ))}
           </nav>
+          <button type="button" className="nav-logout" onClick={onLogout}>
+            Cerrar sesión
+          </button>
         </aside>
         <main className="main-area">{children}</main>
       </div>

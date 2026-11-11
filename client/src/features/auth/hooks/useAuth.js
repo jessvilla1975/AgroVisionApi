@@ -36,5 +36,11 @@ export function useAuth() {
     }
   }
 
-  return { user, form, setForm, error, isLoggingIn, handleLogin };
+  function handleLogout() {
+    localStorage.removeItem(USER_KEY);
+    setUser(null);
+    setError('');
+  }
+
+  return { user, form, setForm, error, isLoggingIn, handleLogin, handleLogout };
 }

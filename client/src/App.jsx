@@ -13,7 +13,7 @@ import { useWorkspaceSession } from './app/useWorkspaceSession';
 import './App.css';
 
 export default function App() {
-  const { user, form, setForm, error, isLoggingIn, handleLogin } = useAuth();
+  const { user, form, setForm, error, isLoggingIn, handleLogin, handleLogout } = useAuth();
   const session = useWorkspaceSession();
 
   if (!user) {
@@ -35,6 +35,7 @@ export default function App() {
         username={user.username}
         activeView={session.activeView}
         onNavigate={session.setActiveView}
+        onLogout={handleLogout}
       >
         {session.activeView === 'dashboard' && (
           <Dashboard
