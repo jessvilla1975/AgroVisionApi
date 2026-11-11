@@ -1,0 +1,17 @@
+.git
+node_modules
+client/node_modules
+client/dist
+server/node_modules
+datasets
+logs
+models
+pruebas modelos
+**/*.pt
+**/*.pth
+**/*.pptx
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.tif
+**/*.tiff

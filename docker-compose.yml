@@ -1,17 +1,38 @@
 services:
-  postgres:
+  db:
     image: postgres:16
-    container_name: agrovision-postgres-api
-    restart: unless-stopped
     environment:
       POSTGRES_DB: agrovision
       POSTGRES_USER: agrovision_user
       POSTGRES_PASSWORD: agrovision_pass
-    ports:
-      - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./server/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      args:
+        VITE_MAPBOX_TOKEN: ${VITE_MAPBOX_TOKEN:-}
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: agrovision
+      DB_USER: agrovision_user
+      DB_PASSWORD: agrovision_pass
+      DATASETS_PATH: /data/datasets
+      DETECTION_PYTHON: python
+      TRAINING_PYTHON: python
+    volumes:
+      - ./models:/app/models
+      - datasets:/data/datasets
+    depends_on:
+      - db
+    restart: unless-stopped
 
 volumes:
-  postgres_data:
+  pgdata:
+  datasets:

@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import cors from 'cors';
 import express from 'express';
 import { createServer } from 'http';
@@ -31,6 +33,9 @@ export function createApp(container) {
 
   app.use(cors());
   app.use(express.json());
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true });
+  });
   app.param('project', (req, res, next, project) => {
     if (jobs.deletingProjects.has(project) && req.method !== 'DELETE') {
       return res.status(409).json({ error: 'Proyecto en proceso de eliminación' });
@@ -114,13 +119,22 @@ export function createApp(container) {
     ws.send(JSON.stringify({ type: 'connected', ...jobs.snapshot() }));
   });
 
+  const clientDist = path.join(config.projectRoot, 'client', 'dist');
+  if (fs.existsSync(clientDist)) {
+    app.use(express.static(clientDist));
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
+      res.sendFile(path.join(clientDist, 'index.html'));
+    });
+  }
+
   return {
     app,
     httpServer,
     listen() {
       return new Promise((resolve) => {
-        httpServer.listen(config.port, () => {
-          console.log(`AgroVision Server running on http://localhost:${config.port}`);
+        httpServer.listen(config.port, '0.0.0.0', () => {
+          console.log(`AgroVision Server running on http://0.0.0.0:${config.port}`);
           console.log(`PostgreSQL conectado en ${config.database.host}:${config.database.port}/${config.database.database}`);
           console.log('Usuario inicial disponible: admin/admin');
           container.projectLifecycle.cleanupPendingDeletionsOnStartup().catch(() => {});
