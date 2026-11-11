@@ -12,7 +12,8 @@ ENV VITE_API_URL=/api
 ENV VITE_MAPBOX_TOKEN=$VITE_MAPBOX_TOKEN
 RUN npm run build
 
-FROM python:3.11-slim-bookworm
+# Python 3.12: tifffile 2026.9.20 no se instala en 3.11.
+FROM python:3.12-slim-bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl gnupg \
@@ -31,7 +32,7 @@ RUN pip install --no-cache-dir --upgrade pip \
          --index-url https://download.pytorch.org/whl/cu128 \
          --extra-index-url https://pypi.org/simple \
     && grep -vE '^(torch|torchvision)==' requirements.txt > /tmp/requirements.cuda.txt \
-    && pip install --no-cache-dir -r /tmp/requirements.cuda.txt
+    && pip install --no-cache-dir --upgrade-strategy only-if-needed -r /tmp/requirements.cuda.txt
 
 COPY server ./server
 WORKDIR /app/server
