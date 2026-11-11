@@ -4,7 +4,7 @@ $projectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $projectRoot
 
 Write-Host "Iniciando PostgreSQL (Docker Compose)..." -ForegroundColor Cyan
-docker compose up -d | Out-Null
+docker compose -f docker-compose.local.yml up -d postgres
 
 Write-Host "Iniciando backend en nueva ventana..." -ForegroundColor Cyan
 Start-Process powershell -ArgumentList @(

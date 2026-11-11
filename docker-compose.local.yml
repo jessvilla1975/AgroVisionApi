@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: agrovision-postgres-api
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: agrovision
+      POSTGRES_USER: agrovision_user
+      POSTGRES_PASSWORD: agrovision_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./server/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  postgres_data:

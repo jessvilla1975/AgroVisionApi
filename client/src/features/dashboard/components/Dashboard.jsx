@@ -221,7 +221,7 @@ export default function Dashboard({ onNavigate, onProjectSelect }) {
       {/* ── Header ── */}
       <div className="dashboard-header">
         <div>
-          <h2 className="dashboard-title">AgroVisionOrto</h2>
+          <h2 className="dashboard-title">AgroVision</h2>
           <p className="dashboard-subtitle">Resumen general del sistema</p>
         </div>
         <button className="dashboard-new-btn" onClick={() => onNavigate?.('proyectos')}>

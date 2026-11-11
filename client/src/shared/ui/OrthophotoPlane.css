@@ -1,5 +1,6 @@
 .orthophoto-plane {
   position: relative;
+  isolation: isolate;
   flex: 1;
   min-height: 420px;
   height: 100%;
@@ -7,6 +8,94 @@
   border-radius: 10px;
   overflow: hidden;
   background: #0b1020;
+}
+
+.orthophoto-plane .mapboxgl-map {
+  z-index: 0;
+}
+
+.map-placement {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: color-mix(in srgb, #0b1020 78%, transparent);
+  color: #e8eef5;
+  text-align: center;
+}
+
+.gps-locator {
+  position: relative;
+  width: 72px;
+  height: 72px;
+}
+
+.gps-ring,
+.gps-dot {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+}
+
+.gps-ring {
+  width: 72px;
+  height: 72px;
+  border: 2px solid #8fbf6a;
+  animation: gps-pulse 1.8s ease-out infinite;
+}
+
+.gps-ring-delay {
+  animation-delay: 0.6s;
+}
+
+.gps-dot {
+  width: 14px;
+  height: 14px;
+  background: #8fbf6a;
+  box-shadow: 0 0 0 6px color-mix(in srgb, #8fbf6a 28%, transparent);
+}
+
+@keyframes gps-pulse {
+  0% { transform: scale(0.35); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.map-placement p {
+  margin: 0;
+  max-width: 360px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.map-placement-bar {
+  width: min(320px, 80%);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: color-mix(in srgb, #8aa4bf 28%, transparent);
+}
+
+.map-placement-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: #8fbf6a;
+  transition: width 0.3s ease;
+}
+
+.map-placement-fill.is-indeterminate {
+  width: 40%;
+  animation: map-placement-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes map-placement-slide {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(280%); }
 }
 
 .orthophoto-map {

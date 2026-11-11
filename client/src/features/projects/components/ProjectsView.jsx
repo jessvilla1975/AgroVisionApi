@@ -10,6 +10,8 @@ export default function ProjectsView({
   onUpload,
   uploadProgress,
   uploadStatus,
+  placingOrthophoto,
+  onOrthophotoPlaced,
   orthophotoBounds,
   orthophotoPreviewUrl,
   overlayError
@@ -25,9 +27,9 @@ export default function ProjectsView({
         {project && (
           <OrthophotoUpload
             onUpload={onUpload}
-            progress={uploadProgress}
-            status={uploadStatus}
-            disabled={uploadProgress !== null}
+            progress={uploadProgress !== null && uploadProgress < 100 ? uploadProgress : null}
+            status={placingOrthophoto ? '' : uploadStatus}
+            disabled={uploadProgress !== null || placingOrthophoto}
           />
         )}
       </ProjectSidebar>
@@ -41,8 +43,10 @@ export default function ProjectsView({
                   imageUrl={orthophotoBounds ? orthophotoPreviewUrl : null}
                   bounds={orthophotoBounds}
                   revealFromWorld
+                  placing={placingOrthophoto}
+                  onPlaced={onOrthophotoPlaced}
                 />
-                {!orthophotoBounds && (
+                {!orthophotoBounds && !placingOrthophoto && (
                   <p className="map-section-hint">
                     {uploadProgress !== null
                       ? 'Subiendo el GeoTIFF. Al georreferenciarlo, el mapa se acercará al lote.'

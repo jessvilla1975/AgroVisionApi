@@ -51,6 +51,8 @@ export default function App() {
             onUpload={session.handleOrthophotoUpload}
             uploadProgress={session.uploadProgress}
             uploadStatus={session.orthophotoUploadStatus}
+            placingOrthophoto={session.placingOrthophoto}
+            onOrthophotoPlaced={session.finishOrthophotoPlacement}
             orthophotoBounds={session.orthophotoBounds}
             orthophotoPreviewUrl={session.orthophotoPreviewUrl}
             overlayError={session.overlayError}

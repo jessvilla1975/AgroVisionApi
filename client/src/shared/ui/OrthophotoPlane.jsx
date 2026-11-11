@@ -38,7 +38,9 @@ export default function OrthophotoPlane({
   detectionBoxes = [],
   detectionPolygons = [],
   cellsGeoJson = null,
-  revealFromWorld = false
+  revealFromWorld = false,
+  onPlaced = null,
+  placing = false
 }) {
   const token = readMapboxToken();
   const mapStyle = getMapboxStyleUrlStreets();
@@ -48,6 +50,11 @@ export default function OrthophotoPlane({
   const hadBoundsRef = useRef(Boolean(bounds));
   const [imageOk, setImageOk] = useState(false);
   const [mapReady, setMapReady] = useState(false);
+  const [rasterReady, setRasterReady] = useState(false);
+  const placedForRef = useRef('');
+  const fittedKeyRef = useRef('');
+  const rasterReadyRef = useRef(false);
+  rasterReadyRef.current = rasterReady;
 
   const coordinates = useMemo(
     () => (bounds ? boundsToImageCoordinates(bounds) : null),
@@ -135,18 +142,54 @@ export default function OrthophotoPlane({
 
   useEffect(() => {
     setImageOk(false);
+    setRasterReady(false);
+    placedForRef.current = '';
   }, [imageUrl]);
+
+  useEffect(() => {
+    if (!placing) return;
+    setRasterReady(false);
+    placedForRef.current = '';
+    fittedKeyRef.current = '';
+  }, [placing]);
+
+  useEffect(() => {
+    if (!imageOk || !bounds || !mapReady || !imageUrl) return undefined;
+    const map = mapRef.current?.getMap();
+    if (!map) return undefined;
+    const finish = () => {
+      if (animatingRef.current) return;
+      if (!map.getSource('ortho-raster') || !map.isSourceLoaded('ortho-raster')) return;
+      if (placedForRef.current === imageUrl) return;
+      placedForRef.current = imageUrl;
+      setRasterReady(true);
+      onPlaced?.();
+    };
+    map.on('sourcedata', finish);
+    map.on('idle', finish);
+    finish();
+    return () => {
+      map.off('sourcedata', finish);
+      map.off('idle', finish);
+    };
+  }, [imageOk, bounds, mapReady, imageUrl, onPlaced]);
 
   useEffect(() => {
     if (!mapReady) return;
     const hadBounds = hadBoundsRef.current;
     hadBoundsRef.current = Boolean(bounds);
     if (!bounds) {
+      fittedKeyRef.current = '';
       if (revealFromWorld && hadBounds) showWorld(true);
       return;
     }
+    if (revealFromWorld && !rasterReady) return;
+    const [[minLat, minLon], [maxLat, maxLon]] = bounds;
+    const key = `${minLat},${minLon},${maxLat},${maxLon}`;
+    if (key === fittedKeyRef.current) return;
+    fittedKeyRef.current = key;
     fitOrtho(revealFromWorld);
-  }, [mapReady, bounds, fitOrtho, revealFromWorld, showWorld]);
+  }, [mapReady, bounds, fitOrtho, revealFromWorld, showWorld, rasterReady]);
 
   /* Mapbox GL no detecta cambios de tamaño del contenedor por su cuenta
      (p. ej. cuando aparece la barra de estadísticas debajo del mapa al
@@ -160,11 +203,11 @@ export default function OrthophotoPlane({
       const map = mapRef.current?.getMap();
       if (!map) return;
       map.resize();
-      if (bounds) fitOrtho(false);
+      if (bounds && !(revealFromWorld && !rasterReadyRef.current)) fitOrtho(false);
     });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [fitOrtho, bounds]);
+  }, [fitOrtho, bounds, revealFromWorld]);
 
   const handleMapLoad = useCallback(() => {
     const map = mapRef.current?.getMap();
@@ -287,9 +330,26 @@ export default function OrthophotoPlane({
           alt=""
           className="orthophoto-loader"
           onLoad={() => setImageOk(true)}
-          onError={() => setImageOk(false)}
+          onError={() => {
+            setImageOk(false);
+            setRasterReady(true);
+            onPlaced?.();
+          }}
         />
       ) : null}
+      {!rasterReady && (placing || (revealFromWorld && imageUrl)) && (
+        <div className="map-placement" role="status">
+          <div className="gps-locator" aria-hidden="true">
+            <span className="gps-ring" />
+            <span className="gps-ring gps-ring-delay" />
+            <span className="gps-dot" />
+          </div>
+          <p>Ubicando el ortomosaico en el mapa…</p>
+          <div className="map-placement-bar" aria-hidden="true">
+            <div className="map-placement-fill is-indeterminate" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
