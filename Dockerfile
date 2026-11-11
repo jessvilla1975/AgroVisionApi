@@ -23,10 +23,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 COPY requirements.txt ./
-# El wheel cu128 trae las librerías de CUDA. La VM tiene que exponer la GPU
-# con nvidia-container-toolkit; si no, PyTorch sigue en CPU.
+# En el índice cu128 la versión es 2.11.0+cu128. Sin ese sufijo pip no
+# encuentra el paquete. El índice extra es PyPI, de donde salen las
+# dependencias. Sin GPU, PyTorch usa la CPU.
 RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128 \
+    && pip install --no-cache-dir "torch==2.11.0+cu128" "torchvision==0.26.0+cu128" \
+         --index-url https://download.pytorch.org/whl/cu128 \
+         --extra-index-url https://pypi.org/simple \
     && grep -vE '^(torch|torchvision)==' requirements.txt > /tmp/requirements.cuda.txt \
     && pip install --no-cache-dir -r /tmp/requirements.cuda.txt
 
