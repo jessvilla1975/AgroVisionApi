@@ -8,7 +8,7 @@ function cpuSnapshot() {
   });
 }
 
-function cpuPercent(previous, current) {
+export function cpuPercent(previous, current) {
   let idle = 0;
   let total = 0;
   current.forEach((cpu, index) => {

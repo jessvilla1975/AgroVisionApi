@@ -32,6 +32,11 @@ export default defineConfig(({ mode }) => {
       environment: 'jsdom',
       setupFiles: './src/test/setup.js',
       globals: true,
+      reporters: ['default', 'json', 'junit'],
+      outputFile: {
+        json: './reports/results.json',
+        junit: './reports/junit.xml'
+      }
     },
   };
 });

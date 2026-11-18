@@ -51,6 +51,13 @@ const ESTRES_DEFAULT_PARAMS = {
   hue: -4,
 };
 
+export const PREPROCESS_PRESETS = {
+  malezas: DEFAULT_PARAMS,
+  piedras: PIEDRAS_DEFAULT_PARAMS,
+  despoblacion: DESPOBLACION_DEFAULT_PARAMS,
+  estres: ESTRES_DEFAULT_PARAMS
+};
+
 const ESTRES_EXG_VIEWS = [
   {
     id: 'none',

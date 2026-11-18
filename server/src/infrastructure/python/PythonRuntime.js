@@ -39,9 +39,14 @@ export class PythonRuntime {
     return !looksLikePath || fs.existsSync(this.pythonExecutable);
   }
 
-  spawn(args, { shell = true } = {}) {
-    return spawn(this.pythonExecutable, args, {
+  spawn(args, { shell = false } = {}) {
+    let executable = this.pythonExecutable;
+    if (process.platform === 'win32' && !shell && !/[\\/]/.test(executable) && !executable.toLowerCase().endsWith('.exe')) {
+      executable = `${executable}.exe`;
+    }
+    return spawn(executable, args, {
       shell,
+      windowsHide: true,
       env: { ...process.env, PYTHONUNBUFFERED: '1' }
     });
   }

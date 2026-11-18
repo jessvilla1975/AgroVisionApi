@@ -34,6 +34,30 @@ const HYPERPARAMETERS = [
   ['erasing', 'Erasing']
 ];
 
+const THESIS = {
+  background: '#ffffff',
+  text: '#1a1a1a',
+  muted: '#4d4d4d',
+  header: '#f3f3f3',
+  line: '#d0d0d0',
+  changed: '#eeeeee',
+  up: '#1b5e20',
+  down: '#7f1d1d',
+  font: 'Georgia, "Times New Roman", serif'
+};
+
+const THESIS_SERIES = {
+  '#f59e0b': '#111111',
+  '#c084fc': '#1f4e79',
+  '#4ade80': '#2f6b4f',
+  '#38bdf8': '#8c3a3a'
+};
+
+export function thesisInk(node) {
+  const raw = (node.getAttribute('stroke') || node.getAttribute('fill') || '').trim().toLowerCase();
+  return THESIS_SERIES[raw] || null;
+}
+
 const CHART_W = 760;
 const CHART_H = 260;
 const PAD = { left: 46, right: 16, top: 16, bottom: 32 };
@@ -52,13 +76,13 @@ function formatHyper(value) {
   return String(value);
 }
 
-function datasetName(run) {
+export function datasetName(run) {
   if (!run.sourceProject) return '—';
   const parts = String(run.sourceProject).split(/[/\\]/).filter(Boolean);
   return parts[parts.length - 1] || '—';
 }
 
-function rowLabel(run, ordered) {
+export function rowLabel(run, ordered) {
   if (/^[a-z]+_v\d+(?:\.\d+)*$/i.test(run.name)) return run.name;
   const dataset = datasetName(run);
   const stamp = run.name.match(/_(\d{4})$/);
@@ -71,13 +95,13 @@ function rowLabel(run, ordered) {
   return clock || run.name;
 }
 
-function metricValue(run, key, split) {
+export function metricValue(run, key, split) {
   const source = split === 'test' ? run.testMetrics : run.best;
   const value = source?.[key];
   return typeof value === 'number' ? value : null;
 }
 
-function delta(current, previous) {
+export function delta(current, previous) {
   if (current === null || previous === null || previous === undefined) return null;
   return current - previous;
 }
@@ -184,11 +208,20 @@ function styledChartClone(svg) {
   live.forEach((node, index) => {
     const style = getComputedStyle(node);
     const target = copy[index];
-    if (node.tagName === 'line') target.setAttribute('stroke', style.stroke);
+    if (node.tagName === 'line') {
+      const ink = thesisInk(node);
+      target.setAttribute('stroke', ink || THESIS.line);
+      if (ink) target.setAttribute('stroke-width', '3.5');
+    }
+    if (node.tagName === 'polyline' || node.tagName === 'circle') {
+      const ink = thesisInk(node) || THESIS.text;
+      if (node.tagName === 'polyline') target.setAttribute('stroke', ink);
+      if (node.tagName === 'circle') target.setAttribute('fill', ink);
+    }
     if (node.tagName === 'text') {
-      target.setAttribute('fill', style.fill);
+      target.setAttribute('fill', THESIS.text);
       target.setAttribute('font-size', style.fontSize);
-      target.setAttribute('font-family', style.fontFamily || 'sans-serif');
+      target.setAttribute('font-family', THESIS.font);
     }
   });
   const box = svg.viewBox?.baseVal;
@@ -217,7 +250,7 @@ function loadSvg(svg) {
 
 function paintTable(ctx, x, y, width, caption, headers, rows, colors) {
   ctx.fillStyle = colors.text;
-  ctx.font = '600 14px Segoe UI, sans-serif';
+  ctx.font = `600 14px ${THESIS.font}`;
   ctx.fillText(caption, x, y + 16);
   const top = y + 26;
   const nameW = 200;
@@ -226,8 +259,8 @@ function paintTable(ctx, x, y, width, caption, headers, rows, colors) {
   const rowH = 36;
   ctx.fillStyle = colors.header;
   ctx.fillRect(x, top, width, headerH);
-  ctx.fillStyle = colors.muted;
-  ctx.font = '600 12px Segoe UI, sans-serif';
+  ctx.fillStyle = colors.text;
+  ctx.font = `600 12px ${THESIS.font}`;
   headers.forEach((header, index) => {
     const left = index === 0 ? x + 8 : x + nameW + (index - 1) * colW + 8;
     ctx.fillText(header, left, top + 18);
@@ -246,12 +279,12 @@ function paintTable(ctx, x, y, width, caption, headers, rows, colors) {
         ctx.fillRect(left, rowTop, cellW, rowH);
       }
       ctx.fillStyle = colors.text;
-      ctx.font = index === 0 ? '600 12px Segoe UI, sans-serif' : '12px Segoe UI, sans-serif';
+      ctx.font = index === 0 ? `600 12px ${THESIS.font}` : `12px ${THESIS.font}`;
       ctx.fillText(cell, left + 8, rowTop + 15);
       const change = row.deltas?.[index];
       if (typeof change === 'number' && Math.abs(change) >= 0.0005) {
         ctx.fillStyle = change > 0 ? colors.up : colors.down;
-        ctx.font = '11px Segoe UI, sans-serif';
+        ctx.font = `11px ${THESIS.font}`;
         ctx.fillText(`${change > 0 ? '+' : ''}${change.toFixed(3)}`, left + 8, rowTop + 29);
       }
     });
@@ -293,7 +326,7 @@ async function downloadChartImage({ svg, title, filename, colors }) {
   ctx.fillStyle = colors.background;
   ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = colors.text;
-  ctx.font = '600 16px Segoe UI, sans-serif';
+  ctx.font = `600 16px ${THESIS.font}`;
   ctx.fillText(title, 24, 32);
   ctx.drawImage(image, 24, 48, width - 48, chartH);
   await savePng(canvas, filename);
@@ -381,22 +414,6 @@ export default function TrainingProgressView() {
     });
   }
 
-  function themeColors(element) {
-    const surface = getComputedStyle(element);
-    const table = element.querySelector?.('.evo-table') || document.querySelector('.evo-table');
-    const headerCell = table?.querySelector('thead th');
-    return {
-      background: surface.backgroundColor,
-      text: table ? getComputedStyle(table).color : surface.color,
-      muted: surface.color,
-      header: headerCell ? getComputedStyle(headerCell).backgroundColor : surface.backgroundColor,
-      line: surface.borderTopColor,
-      changed: 'rgba(34, 197, 94, 0.28)',
-      up: '#4ade80',
-      down: '#f87171'
-    };
-  }
-
   function metricRows() {
     return shown.map((run, index) => {
       const previous = shown[index - 1];
@@ -442,7 +459,7 @@ export default function TrainingProgressView() {
       svg: chartRef.current,
       title: `${metricLabel} de validación`,
       filename: `evolucion-${category}-${metric}-grafica.png`,
-      colors: themeColors(chart)
+      colors: THESIS
     }));
   }
 
@@ -453,7 +470,7 @@ export default function TrainingProgressView() {
       svg: balanceRef.current,
       title: 'Métricas de validación juntas',
       filename: `evolucion-${category}-balance.png`,
-      colors: themeColors(chart)
+      colors: THESIS
     }));
   }
 
@@ -465,7 +482,7 @@ export default function TrainingProgressView() {
       headers: ['Corrida', ...METRICS.map((item) => `Val ${item.label}`)],
       rows: metricRows(),
       filename: `evolucion-${category}-metricas.png`,
-      colors: themeColors(panel),
+      colors: THESIS,
       colWidth: 120
     }));
   }
@@ -478,7 +495,7 @@ export default function TrainingProgressView() {
       headers: ['Corrida', ...HYPERPARAMETERS.map(([, label]) => label)],
       rows: hyperRows(),
       filename: `evolucion-${category}-hiperparametros.png`,
-      colors: themeColors(panel),
+      colors: THESIS,
       colWidth: 104
     }));
   }
