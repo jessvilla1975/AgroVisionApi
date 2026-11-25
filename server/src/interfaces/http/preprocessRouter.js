@@ -21,6 +21,13 @@ export function createPreprocessRouter({ layout, startPreprocess, cancelPreproce
     }
   });
 
+  router.get('/:project/preprocess/settings', (req, res) => {
+    const filePath = layout.join(req.params.project, 'preprocesadas', '_config.json');
+    if (!fs.existsSync(filePath)) return res.status(404).json({ error: 'Sin preprocesamiento' });
+    res.set('Cache-Control', 'no-store');
+    res.type('json').send(fs.readFileSync(filePath, 'utf8'));
+  });
+
   router.get('/:project/preprocessed', (req, res) => {
     res.json(preprocessRunner.listTiles(req.params.project));
   });

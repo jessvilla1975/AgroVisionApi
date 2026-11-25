@@ -4,6 +4,10 @@ Aplicación web para analizar ortomosaicos RGB de caña de azúcar que ya vienen
 
 AgroVision no genera el ortomosaico. El vuelo y la fotogrametría se hacen fuera de esta aplicación. Aquí entra el GeoTIFF terminado.
 
+## Demo
+
+El recorrido de la aplicación está en este video: [demo de AgroVision](https://drive.google.com/drive/u/0/folders/17EaCrIdYWWcFQU8LQ2Hx_QRbPosFbv9_).
+
 ## Qué hace cada pantalla
 
 | Pantalla | Para qué sirve |

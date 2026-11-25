@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import OrthophotoPlane from '../../../shared/ui/OrthophotoPlane';
 import StyledSelect from '../../../shared/ui/StyledSelect';
+import { getJson } from '../../../shared/http/client';
+import { getPreprocessSettings } from '../../preprocessing/api/preprocessApi';
 import { listModelResults } from '../../modelResults/api/modelResultsApi';
 import {
   clearDetectionResults,
   detectionCombinedTileUrl,
+  detectionTileUrl,
   downloadModelGeotiff,
   getDetectionModels,
   getDetectionResult,
@@ -12,6 +15,10 @@ import {
   startDetection
 } from '../api/detectionApi';
 import { useDetectionEvents } from '../hooks/useDetectionEvents';
+import {
+  downloadDetectionReport,
+  summarizeDetectionReport
+} from '../report/detectionReport';
 import {
   buildClassLegend,
   detectionsToMapOverlays
@@ -60,6 +67,7 @@ export default function ModelDetectionPanel({
     status: 'idle',
     error: ''
   });
+  const [reportState, setReportState] = useState('idle');
   const [confirmClear, setConfirmClear] = useState(false);
   const [clearing, setClearing] = useState(false);
 
@@ -245,6 +253,45 @@ export default function ModelDetectionPanel({
     }
   }
 
+  async function printReport() {
+    if (!project || reportState === 'working') return;
+    setReportState('working');
+    setStatus('');
+    try {
+      let settings = null;
+      try {
+        settings = await getPreprocessSettings(project);
+      } catch {
+        settings = null;
+      }
+      const summary = summarizeDetectionReport(result);
+      summary.runs = summary.runs.map((run) => ({
+        ...run,
+        tileUrl: run.topTile ? detectionTileUrl(project, run.runKey, run.topTile.tile) : ''
+      }));
+      let grid = null;
+      try {
+        grid = await getJson(`/projects/${encodeURIComponent(project)}/poligonos/manifest.json`);
+      } catch {
+        grid = null;
+      }
+      await downloadDetectionReport({
+        project,
+        previewUrl,
+        settings,
+        summary,
+        bounds: orthophotoBounds,
+        tileSize: Number(grid?.tileSize) || 0,
+        sourceWidth: Number(grid?.sourceWidth || result.source_width) || 0,
+        sourceHeight: Number(grid?.sourceHeight || result.source_height) || 0
+      });
+    } catch (error) {
+      setStatus(error.message || 'No se pudo generar el informe.');
+    } finally {
+      setReportState('idle');
+    }
+  }
+
   async function downloadAnnotatedGeotiff() {
     if (!project || downloadState.status === 'processing') return;
     setDownloadState({ status: 'processing', error: '' });
@@ -426,6 +473,19 @@ export default function ModelDetectionPanel({
               {downloadState.status === 'processing'
                 ? 'Generando GeoTIFF...'
                 : 'Descargar GeoTIFF etiquetado'}
+            </button>
+            <button
+              type="button"
+              className="stones-print-btn"
+              onClick={printReport}
+              disabled={!project || reportState === 'working'}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9V3h12v6" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="7" />
+              </svg>
+              {reportState === 'working' ? 'Generando informe...' : 'Descargar informe'}
             </button>
           </div>
           {classLegend.length > 0 && (

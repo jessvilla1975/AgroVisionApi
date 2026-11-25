@@ -13,6 +13,10 @@ export function listPreprocessed(project) {
   return getJson(`/projects/${encodeURIComponent(project)}/preprocessed`);
 }
 
+export function getPreprocessSettings(project) {
+  return getJson(`/projects/${encodeURIComponent(project)}/preprocess/settings`, { cache: 'no-store' });
+}
+
 export function startPreprocess(project, settings) {
   return sendJson(`/projects/${encodeURIComponent(project)}/preprocess`, 'POST', settings);
 }

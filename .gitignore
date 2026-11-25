@@ -73,6 +73,11 @@ pruebas modelos/
 *.[tT][iI][fF][fF]
 *.[wW][eE][bB][pP]
 
+# Únicos ortomosaicos que se versionan. El resto de imágenes sigue ignorado.
+!Ortomosaico Ejemplo/odm_orthophoto1.tif
+!Ortomosaico Ejemplo/odm_orthophoto2.tif
+!Ortomosaico Ejemplo/odm_orthophoto3.tif
+
 datasets/
 
 # Informes de pruebas unitarias
