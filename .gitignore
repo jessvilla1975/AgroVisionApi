@@ -78,6 +78,11 @@ pruebas modelos/
 !Ortomosaico Ejemplo/odm_orthophoto2.tif
 !Ortomosaico Ejemplo/odm_orthophoto3.tif
 
+!resultados de detecciones/impl_estres_cajas.png
+!resultados de detecciones/impl_malezas_cajas.png
+!resultados de detecciones/impl_piedras_cajas.png
+
+
 datasets/
 
 # Informes de pruebas unitarias
