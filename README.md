@@ -1,39 +1,49 @@
 # AgroVision
 
-Aplicación web para analizar ortomosaicos RGB de caña de azúcar que ya vienen georreferenciados. El GeoTIFF se sube, se parte en teselas, se preprocesa y un modelo YOLO marca piedras, malezas o estrés. Los hallazgos se dibujan sobre el mapa y se pueden exportar en el ortomosaico etiquetado.
+Aplicación web para analizar ortomosaicos RGB georreferenciados de cultivos de caña de azúcar. El GeoTIFF se carga, se divide en teselas, se preprocesa y un modelo YOLO detecta piedras, malezas o zonas de estrés. Las detecciones se dibujan sobre el mapa y se pueden exportar en el ortomosaico etiquetado.
 
-AgroVision no genera el ortomosaico. El vuelo y la fotogrametría se hacen fuera de esta aplicación. Aquí entra el GeoTIFF terminado.
+AgroVision no genera el ortomosaico: el vuelo y la fotogrametría se hacen por fuera. La aplicación recibe el GeoTIFF ya terminado.
 
 ## Demo
 
-El recorrido de la aplicación está en este video: [demo de AgroVision](https://drive.google.com/drive/u/0/folders/17EaCrIdYWWcFQU8LQ2Hx_QRbPosFbv9_).
+Video del recorrido por la aplicación: [demo de AgroVision](https://drive.google.com/drive/u/0/folders/17EaCrIdYWWcFQU8LQ2Hx_QRbPosFbv9_).
 
-## Qué hace cada pantalla
+## Datasets
 
-| Pantalla | Para qué sirve |
+Los modelos se entrenaron con estos conjuntos de datos, publicados en Roboflow Universe:
+
+| Clase | Dataset |
 |---|---|
-| Dashboard | Resume detecciones, confianza y el mejor modelo de cada tipo |
-| Proyectos | Crea el lote y sube el GeoTIFF. El mapa se acerca cuando el ortomosaico ya está colocado |
-| Preprocesamiento | Ajusta luz y color de las teselas según la clase que se va a detectar |
-| Detección | Ejecuta el modelo, muestra los polígonos en el mapa y descarga el ortomosaico etiquetado |
-| Entrenar modelo | Lanza un entrenamiento YOLO con un dataset propio |
-| Resultados de modelos | Compara métricas, curvas y la revisión de etiquetas de cada entrenamiento |
-| Evolución de modelos | Sigue el entrenamiento en curso: épocas, métricas y uso de hardware |
+| Piedras | [StonesMulticlases 2](https://universe.roboflow.com/pruebas-ua2g9/stonesmulticlases-2-qr1jm) |
+| Malezas | [WeedsSmall](https://universe.roboflow.com/pruebas-ua2g9/weedssmall) |
+| Estrés (posibles plagas) | [AgroVisionApi SickPlants 2](https://universe.roboflow.com/pruebas-ua2g9/agrovisionapi-sickplants-2-b9abz) |
 
-El ingreso es `admin` / `admin`. Cámbialo después del primer uso real.
+## Pantallas
+
+| Pantalla | Función |
+|---|---|
+| Dashboard | Resumen de detecciones, confianza y mejor modelo de cada clase |
+| Proyectos | Creación del lote y carga del GeoTIFF |
+| Preprocesamiento | Ajuste de luz y color de las teselas según la clase a detectar |
+| Detección | Ejecución del modelo, polígonos sobre el mapa y descarga del ortomosaico etiquetado |
+| Entrenar modelo | Entrenamiento YOLO con un dataset propio |
+| Resultados de modelos | Métricas, curvas y revisión de etiquetas de cada entrenamiento |
+| Evolución de modelos | Seguimiento del entrenamiento en curso: épocas, métricas y uso de hardware |
+
+Usuario inicial: `admin` / `admin`. Se recomienda cambiar la contraseña después del primer ingreso.
 
 ## Requisitos
 
 - [Node.js](https://nodejs.org/) 18 o superior
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) en ejecución, para PostgreSQL en local
-- Python 3.12 con las librerías de `requirements.txt`, para preprocesar, detectar y entrenar en la máquina local
-- Un token público de [Mapbox](https://account.mapbox.com/access-tokens/)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) en ejecución (PostgreSQL local)
+- Python 3.12 con las librerías de `requirements.txt` (preprocesamiento, detección y entrenamiento)
+- Token público de [Mapbox](https://account.mapbox.com/access-tokens/)
 
-En local, la detección usa la GPU si el Python elegido tiene CUDA. El entrenamiento busca solo el entorno `weeds-gpu` de Miniconda (`C:\Users\<usuario>\miniconda3\envs\weeds-gpu\python.exe`) cuando `TRAINING_PYTHON` no está definido.
+La detección usa la GPU si el entorno de Python tiene CUDA. Si `TRAINING_PYTHON` no está definido, el entrenamiento usa el entorno `weeds-gpu` de Miniconda (`C:\Users\<usuario>\miniconda3\envs\weeds-gpu\python.exe`).
 
 ## Instalación local
 
-Desde la raíz del repositorio:
+Dependencias de Node, desde la raíz del repositorio:
 
 ```bash
 cd server
@@ -42,25 +52,25 @@ cd ../client
 npm install
 ```
 
-Python, desde la raíz:
+Dependencias de Python, desde la raíz:
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 ```
 
-Sin GPU, basta con `pip install -r requirements.txt`. PyTorch usará la CPU.
+Sin GPU basta con `pip install -r requirements.txt`; PyTorch usa la CPU.
 
-Copia los ejemplos de entorno y completa el token:
+Archivos de entorno:
 
 ```bash
 copy client\.env.example client\.env
 copy server\.env.example server\.env
 ```
 
-En `client/.env` reemplaza `pk.tu_token_aqui` por el token de Mapbox. Vite solo lee `client/.env`. Si abres la aplicación por la IP de la red local, agrega esa URL en las restricciones del token. Mapbox no acepta direcciones IP en esa lista: para una IP pública, deja las restricciones vacías.
+En `client/.env`, reemplazar `pk.tu_token_aqui` por el token de Mapbox. Si la aplicación se abre desde la IP de la red local, agregar esa URL en las restricciones del token. Mapbox no acepta direcciones IP en esa lista, así que para una IP pública las restricciones deben quedar vacías.
 
-Los pesos `.pt` no viajan con el repositorio. Para detectar hacen falta, como mínimo, estas carpetas con `weights/best.pt` y `results.csv`:
+Los pesos `.pt` no están en el repositorio. Para detectar se necesitan, como mínimo, estas carpetas con `weights/best.pt` y `results.csv`:
 
 ```text
 models/stones/runs/<version>/
@@ -68,17 +78,15 @@ models/weeds/runs/<version>/
 models/stress/runs/<version>/
 ```
 
-El selector de la pantalla Detección muestra las versiones que tienen ambos archivos.
+La pantalla Detección solo lista las versiones que tienen ambos archivos.
 
-## Arranque local
+## Ejecución local
 
-Doble clic en `iniciar_agrovision.bat`.
+Ejecutar `iniciar_agrovision.bat`. El script levanta PostgreSQL con `docker-compose.local.yml`, inicia el API en el puerto 4000 y Vite en el puerto 3000, y abre el navegador en `http://<ip-local>:3000`.
 
-El script levanta solo PostgreSQL con `docker-compose.local.yml`, abre el API en el puerto 4000, abre Vite en el puerto 3000 y lanza el navegador en `http://<ip-local>:3000`.
+`docker compose up` sin parámetros construye la imagen de producción (API y cliente en el puerto 8080), por lo que no se usa para desarrollo local.
 
-No uses `docker compose up` a secas en la PC. `docker-compose.yml` construye la imagen de producción, con el cliente compilado y el API en el puerto 8080.
-
-Para arrancar a mano:
+Arranque manual:
 
 ```bash
 docker compose -f docker-compose.local.yml up -d postgres
@@ -94,27 +102,27 @@ cd client
 npm run dev
 ```
 
-Abre `http://localhost:3000`.
+La aplicación queda en `http://localhost:3000`.
 
-PostgreSQL queda en el puerto 5432, base `agrovision`, usuario `agrovision_user`, contraseña `agrovision_pass`. El primer arranque crea el usuario `admin`.
+PostgreSQL: puerto 5432, base `agrovision`, usuario `agrovision_user`, contraseña `agrovision_pass`. El usuario `admin` se crea en el primer arranque.
 
 ## Uso
 
-1. Entra con `admin` / `admin`.
-2. En **Proyectos**, escribe un nombre y pulsa `+`.
-3. Arrastra un GeoTIFF georreferenciado. La barra del panel sigue la subida. Cuando el mapa llega al lote y la imagen todavía no está, aparece **Ubicando el ortomosaico en el mapa**. El acercamiento empieza cuando el ortomosaico ya está colocado.
-4. En **Preprocesamiento**, elige el pipeline de la clase (Piedras, Malezas o Estrés) y ejecútalo. Las teselas quedan listas para el modelo.
-5. En **Detección**, elige el modelo y la versión, y ejecuta. Los polígonos aparecen sobre el ortomosaico. Desde ahí se descarga el GeoTIFF etiquetado.
-6. **Dashboard** reúne los lotes ya procesados. Se puede filtrar por proyecto o por clase.
-7. **Entrenar modelo**, **Resultados de modelos** y **Evolución de modelos** sirven para crear una versión nueva y revisar su mAP50, precisión y recall.
+1. Ingresar con `admin` / `admin`.
+2. En **Proyectos**, escribir un nombre y pulsar `+`.
+3. Arrastrar un GeoTIFF georreferenciado. El panel muestra el avance de la carga y el mapa se acerca al lote cuando el ortomosaico queda ubicado.
+4. En **Preprocesamiento**, elegir el pipeline de la clase (Piedras, Malezas o Estrés) y ejecutarlo.
+5. En **Detección**, elegir el modelo y la versión, y ejecutar. Los polígonos aparecen sobre el ortomosaico y desde ahí se descarga el GeoTIFF etiquetado.
+6. En **Dashboard** se consultan los lotes procesados, con filtro por proyecto o por clase.
+7. **Entrenar modelo**, **Resultados de modelos** y **Evolución de modelos** permiten crear nuevas versiones y revisar su mAP50, precisión y recall.
 
-Cada clase puede vivir en su propio proyecto. El mismo GeoTIFF se vuelve a subir y se preprocesa con el pipeline de esa clase.
+Cada clase puede manejarse en un proyecto distinto, cargando el mismo GeoTIFF y preprocesándolo con el pipeline correspondiente.
 
-Los proyectos locales se guardan en `datasets/<nombre>/`. Esa carpeta no se sube a Git.
+Los proyectos locales se guardan en `datasets/<nombre>/`, carpeta que no se sube a Git.
 
-## Entrenar desde la terminal
+## Entrenamiento por terminal
 
-La pantalla **Entrenar modelo** cubre el caso habitual. El script `scripts/train_model.py` hace lo mismo e instala la versión en el catálogo. La ruta del dataset es obligatoria y tiene que contener `data.yaml`.
+`scripts/train_model.py` hace lo mismo que la pantalla **Entrenar modelo** y registra la versión en el catálogo. La ruta del dataset es obligatoria y debe contener `data.yaml`.
 
 ```powershell
 python scripts/train_model.py stones "C:\ruta\al\dataset" --epochs 120
@@ -122,45 +130,33 @@ python scripts/train_model.py weeds "C:\ruta\al\dataset" --task segmentation --e
 python scripts/train_model.py stress "C:\ruta\al\dataset" --version stress_v2 --epochs 120
 ```
 
-Por defecto usa la GPU `0` si CUDA está disponible, `batch=16` e imágenes de 640 px. Una detección queda en `models/<modelo>/runs/<versión>` y una segmentación en `models/<modelo>/segmentation/runs/<versión>`.
+Valores por defecto: GPU `0` si CUDA está disponible, `batch=16` e imágenes de 640 px. Los modelos de detección se guardan en `models/<modelo>/runs/<versión>` y los de segmentación en `models/<modelo>/segmentation/runs/<versión>`.
 
-## Producción en una VM
+## Despliegue en producción (VM)
 
-`docker-compose.yml` construye la aplicación completa. El cliente queda compilado dentro de la imagen y se sirve junto con el API en el puerto 8080. Los modelos se montan desde `./models` y los proyectos van al volumen `datasets`.
+`docker-compose.yml` construye la aplicación completa: el cliente compilado se sirve junto con el API en el puerto 8080. Los modelos se montan desde `./models` y los proyectos se guardan en el volumen `datasets`.
 
-En la raíz del clon, crea un `.env` con el token que Vite hornea durante la construcción:
+En la raíz del repositorio, crear un archivo `.env` con el token que Vite incluye en la compilación:
 
 ```text
 VITE_MAPBOX_TOKEN=pk.tu_token_aqui
 ```
 
-Luego:
+Construir y levantar:
 
 ```bash
 sudo docker compose up -d --build
 ```
 
-Comprueba `curl -s http://localhost:8080/api/health`. Tiene que responder `{"ok":true}`. La interfaz queda en `http://<ip-externa>:8080`.
+Verificación:
 
-Un `git pull` no actualiza la interfaz. Los cambios de código entran con otro `sudo docker compose up -d --build`. La capa de PyTorch se reutiliza si `requirements.txt` no cambió.
-
-La IP externa de la VM cambia al apagarla. Mapbox no permite anotar una IP en las restricciones del token. Si el mapa sale en blanco, deja vacía la lista de URLs permitidas de ese token y recarga con Ctrl+F5.
-
-## Estructura
-
-```text
-client/                 React + Vite
-server/                 API Express, WebSocket y casos de uso
-datasets/               Proyectos locales. No se versiona
-models/                 Entrenamientos YOLO. Los .pt no se versionan
-scripts/                Entrenamiento y utilidades por terminal
-docker-compose.local.yml    Solo PostgreSQL, para la PC
-docker-compose.yml          Aplicación de producción
-requirements.txt            Python de detección, preproceso y entrenamiento
-iniciar_agrovision.bat      Arranque local en Windows
+```bash
+curl -s http://localhost:8080/api/health
 ```
 
-La arquitectura por capas está en [ARCHITECTURE.md](ARCHITECTURE.md).
+La respuesta esperada es `{"ok":true}`. La interfaz queda disponible en `http://<ip-externa>:8080`.
+
+La arquitectura por capas está descrita en [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Pruebas
 
