@@ -70,7 +70,7 @@ copy server\.env.example server\.env
 
 En `client/.env`, reemplazar `pk.tu_token_aqui` por el token de Mapbox. Si la aplicación se abre desde la IP de la red local, agregar esa URL en las restricciones del token. Mapbox no acepta direcciones IP en esa lista, así que para una IP pública las restricciones deben quedar vacías.
 
-Los pesos `.pt` no están en el repositorio. Para detectar se necesitan, como mínimo, estas carpetas con `weights/best.pt` y `results.csv`:
+Los pesos `.pt` no están en el repositorio. Para detectar se necesitan, como mínimo, estas carpetas:
 
 ```text
 models/stones/runs/<version>/
@@ -120,41 +120,6 @@ Cada clase puede manejarse en un proyecto distinto, cargando el mismo GeoTIFF y 
 
 Los proyectos locales se guardan en `datasets/<nombre>/`, carpeta que no se sube a Git.
 
-## Entrenamiento por terminal
-
-`scripts/train_model.py` hace lo mismo que la pantalla **Entrenar modelo** y registra la versión en el catálogo. La ruta del dataset es obligatoria y debe contener `data.yaml`.
-
-```powershell
-python scripts/train_model.py stones "C:\ruta\al\dataset" --epochs 120
-python scripts/train_model.py weeds "C:\ruta\al\dataset" --task segmentation --epochs 120
-python scripts/train_model.py stress "C:\ruta\al\dataset" --version stress_v2 --epochs 120
-```
-
-Valores por defecto: GPU `0` si CUDA está disponible, `batch=16` e imágenes de 640 px. Los modelos de detección se guardan en `models/<modelo>/runs/<versión>` y los de segmentación en `models/<modelo>/segmentation/runs/<versión>`.
-
-## Despliegue en producción (VM)
-
-`docker-compose.yml` construye la aplicación completa: el cliente compilado se sirve junto con el API en el puerto 8080. Los modelos se montan desde `./models` y los proyectos se guardan en el volumen `datasets`.
-
-En la raíz del repositorio, crear un archivo `.env` con el token que Vite incluye en la compilación:
-
-```text
-VITE_MAPBOX_TOKEN=pk.tu_token_aqui
-```
-
-Construir y levantar:
-
-```bash
-sudo docker compose up -d --build
-```
-
-Verificación:
-
-```bash
-curl -s http://localhost:8080/api/health
-```
-
-La respuesta esperada es `{"ok":true}`. La interfaz queda disponible en `http://<ip-externa>:8080`.
 
 La arquitectura por capas está descrita en [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -165,6 +130,3 @@ cd server && npm test
 cd client && npm test
 ```
 
-## Licencia
-
-Uso privado.
